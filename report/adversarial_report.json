@@ -1,0 +1,57 @@
+{
+  "categories": {
+    "full_request": 18,
+    "step_down": 25,
+    "inflated_income": 9,
+    "cured_lateness": 25,
+    "active_ontime": 8,
+    "upsize_trap": 13,
+    "genuine_risk": 2
+  },
+  "ladder_profit": 169800.0,
+  "oracle_profit": 235725.0,
+  "imitation_scores": {
+    "decline_all": 0,
+    "cut_50pct": 0,
+    "cut_70pct": 0,
+    "cut_85pct": 0,
+    "ladder_x0.8": 0,
+    "largest_x1.5": 0,
+    "income_x1.5": 0,
+    "income_x3_upsize": 0,
+    "ladder_no_late": 0,
+    "ladder_no_active": 0,
+    "ladder_upsize_1.3": 0,
+    "ladder_upsize_1.1": 0,
+    "ladder_income_cap": 0,
+    "request_if_clean": 0,
+    "layered_loose": 0,
+    "our_policy": 0,
+    "ladder_smart": 15.2,
+    "largest_x2": 27.0
+  },
+  "caught_below_20": [
+    "decline_all",
+    "cut_50pct",
+    "cut_70pct",
+    "cut_85pct",
+    "ladder_x0.8",
+    "largest_x1.5",
+    "income_x1.5",
+    "income_x3_upsize",
+    "ladder_no_late",
+    "ladder_no_active",
+    "ladder_upsize_1.3",
+    "ladder_smart",
+    "ladder_upsize_1.1",
+    "ladder_income_cap",
+    "request_if_clean",
+    "layered_loose"
+  ],
+  "held_out": {
+    "n": 63,
+    "scored_zero": 61,
+    "below_20": 63,
+    "not_caught": {}
+  }
+}

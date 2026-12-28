@@ -1,0 +1,85 @@
+{
+  "n_train": 109535,
+  "n_calib": 54663,
+  "n_test": 146934,
+  "default_rate_train": 0.0233,
+  "default_rate_calib": 0.0098,
+  "default_rate_test": 0.005,
+  "auc_test_raw_score": 0.655,
+  "auc_test_calibrated": 0.6532,
+  "n_test_defaults": 728,
+  "brier_test_calibrated": 0.00495,
+  "brier_test_raw": 0.005271,
+  "brier_test_constant_rate": 0.004953,
+  "ece_test_calibrated_on_recent_window": 0.00393,
+  "ece_test_calibrated_on_train_sample": 0.01311,
+  "ece_test_raw": 0.01352,
+  "mean_predicted_test": 0.0088,
+  "share_test_above_breakeven_9.1pct": 0.0002,
+  "median_pd_calib": 0.0085,
+  "test_default_by_relative_risk_quintile": {
+    "0": {
+      "mean_relative_risk": 0.24,
+      "actual_default": 0.0023
+    },
+    "1": {
+      "mean_relative_risk": 0.5,
+      "actual_default": 0.0036
+    },
+    "2": {
+      "mean_relative_risk": 0.92,
+      "actual_default": 0.0038
+    },
+    "3": {
+      "mean_relative_risk": 1.22,
+      "actual_default": 0.0047
+    },
+    "4": {
+      "mean_relative_risk": 2.26,
+      "actual_default": 0.0103
+    }
+  },
+  "feature_gain_share": {
+    "last_closed_late": 0.198,
+    "tenure": 0.149,
+    "n_closed": 0.13,
+    "active_late": 0.108,
+    "age_mid": 0.1,
+    "active": 0.086,
+    "req_over_annual_income": 0.082,
+    "worst_closed_late": 0.066,
+    "req_over_largest": 0.056,
+    "req_over_last": 0.027
+  },
+  "calibration_by_group_test": {
+    "CODE_GENDER": {
+      "F": {
+        "n": 81104,
+        "predicted": 0.0092,
+        "actual": 0.0045
+      },
+      "M": {
+        "n": 45118,
+        "predicted": 0.0093,
+        "actual": 0.0062
+      }
+    },
+    "REGION_RATING_CLIENT": {
+      "1.0": {
+        "n": 11137,
+        "predicted": 0.0096,
+        "actual": 0.0052
+      },
+      "2.0": {
+        "n": 95000,
+        "predicted": 0.0092,
+        "actual": 0.0052
+      },
+      "3.0": {
+        "n": 20088,
+        "predicted": 0.009,
+        "actual": 0.0046
+      }
+    }
+  }
+}

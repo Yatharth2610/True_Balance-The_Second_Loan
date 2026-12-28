@@ -1,0 +1,963 @@
+{
+ "ladder": {
+  "weighted": 0.0,
+  "worlds": {
+   "base": {
+    "score": 0.0,
+    "loss_rate": 0.2642,
+    "good_served": 0.712,
+    "profit_team": -16526050.0
+   },
+   "noisy": {
+    "score": 0.0,
+    "loss_rate": 0.2555,
+    "good_served": 0.702,
+    "profit_team": -15376350.0
+   },
+   "harsh": {
+    "score": 0.0,
+    "loss_rate": 0.4181,
+    "good_served": 0.522,
+    "profit_team": -27755225.0
+   },
+   "lenient": {
+    "score": 0.0,
+    "loss_rate": 0.1572,
+    "good_served": 0.771,
+    "profit_team": -8337900.0
+   },
+   "strict_accept": {
+    "score": 0.0,
+    "loss_rate": 0.2585,
+    "good_served": 0.759,
+    "profit_team": -13503575.0
+   },
+   "loose_accept": {
+    "score": 0.0,
+    "loss_rate": 0.2716,
+    "good_served": 0.675,
+    "profit_team": -17786575.0
+   },
+   "inflated_income": {
+    "score": 0.0,
+    "loss_rate": 0.2779,
+    "good_served": 0.694,
+    "profit_team": -18182400.0
+   },
+   "big_requests": {
+    "score": 0.0,
+    "loss_rate": 0.3044,
+    "good_served": 0.611,
+    "profit_team": -12551350.0
+   },
+   "organiser_like": {
+    "score": 0.0,
+    "loss_rate": 0.2004,
+    "good_served": 0.829,
+    "profit_team": -12956575.0
+   },
+   "organisers_sample": {
+    "score": 0.0,
+    "loss_rate": 0.1385,
+    "good_served": 0.75,
+    "profit_team": -6650.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.92,
+    "profit_team": 192650.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 2061,
+   "served_ladder": 2061,
+   "credit_good": 32379000,
+   "credit_good_ladder": 32379000,
+   "overextended": 1624,
+   "overextended_ladder": 1624,
+   "approved": 5000,
+   "newly_served": 0,
+   "lost_vs_ladder": 0,
+   "churn_declined": 0,
+   "churn_walked": 273
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 2873,
+   "served_ladder": 2873,
+   "credit_good": 45568500,
+   "credit_good_ladder": 45568500,
+   "overextended": 1186,
+   "overextended_ladder": 1186,
+   "approved": 5000,
+   "newly_served": 0,
+   "lost_vs_ladder": 0,
+   "churn_declined": 0,
+   "churn_walked": 245
+  }
+ },
+ "static_tiers": {
+  "weighted": 69.7,
+  "worlds": {
+   "base": {
+    "score": 73.9,
+    "loss_rate": 0.118,
+    "good_served": 0.45,
+    "profit_team": -1831950.0
+   },
+   "noisy": {
+    "score": 64.8,
+    "loss_rate": 0.1661,
+    "good_served": 0.384,
+    "profit_team": -2824000.0
+   },
+   "harsh": {
+    "score": 78.2,
+    "loss_rate": 0.2656,
+    "good_served": 0.519,
+    "profit_team": -5023375.0
+   },
+   "lenient": {
+    "score": 55.7,
+    "loss_rate": 0.0854,
+    "good_served": 0.36,
+    "profit_team": -901225.0
+   },
+   "strict_accept": {
+    "score": 75.4,
+    "loss_rate": 0.1273,
+    "good_served": 0.306,
+    "profit_team": -1172575.0
+   },
+   "loose_accept": {
+    "score": 73.5,
+    "loss_rate": 0.1243,
+    "good_served": 0.497,
+    "profit_team": -2173000.0
+   },
+   "inflated_income": {
+    "score": 76.5,
+    "loss_rate": 0.117,
+    "good_served": 0.442,
+    "profit_team": -1730150.0
+   },
+   "big_requests": {
+    "score": 78.1,
+    "loss_rate": 0.1392,
+    "good_served": 0.343,
+    "profit_team": -1097375.0
+   },
+   "organiser_like": {
+    "score": 68.1,
+    "loss_rate": 0.0933,
+    "good_served": 0.505,
+    "profit_team": -1419975.0
+   },
+   "organisers_sample": {
+    "score": 70.4,
+    "loss_rate": 0.0,
+    "good_served": 0.25,
+    "profit_team": 600.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.53,
+    "profit_team": 115775.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 1302,
+   "served_ladder": 2061,
+   "credit_good": 17541000,
+   "credit_good_ladder": 32379000,
+   "overextended": 181,
+   "overextended_ladder": 1624,
+   "approved": 4168,
+   "newly_served": 150,
+   "lost_vs_ladder": 909,
+   "churn_declined": 269,
+   "churn_walked": 1246
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 1749,
+   "served_ladder": 2873,
+   "credit_good": 21960500,
+   "credit_good_ladder": 45568500,
+   "overextended": 64,
+   "overextended_ladder": 1186,
+   "approved": 4176,
+   "newly_served": 55,
+   "lost_vs_ladder": 1179,
+   "churn_declined": 43,
+   "churn_walked": 1657
+  }
+ },
+ "static_pd_tiers (risk model)": {
+  "weighted": 60.3,
+  "worlds": {
+   "base": {
+    "score": 69.6,
+    "loss_rate": 0.141,
+    "good_served": 0.506,
+    "profit_team": -2691675.0
+   },
+   "noisy": {
+    "score": 62.9,
+    "loss_rate": 0.1665,
+    "good_served": 0.455,
+    "profit_team": -3202900.0
+   },
+   "harsh": {
+    "score": 70.1,
+    "loss_rate": 0.3168,
+    "good_served": 0.499,
+    "profit_team": -7382425.0
+   },
+   "lenient": {
+    "score": 54.8,
+    "loss_rate": 0.0838,
+    "good_served": 0.458,
+    "profit_team": -1027000.0
+   },
+   "strict_accept": {
+    "score": 71.0,
+    "loss_rate": 0.1495,
+    "good_served": 0.425,
+    "profit_team": -1894625.0
+   },
+   "loose_accept": {
+    "score": 67.4,
+    "loss_rate": 0.1542,
+    "good_served": 0.534,
+    "profit_team": -3475525.0
+   },
+   "inflated_income": {
+    "score": 69.6,
+    "loss_rate": 0.158,
+    "good_served": 0.499,
+    "profit_team": -3224100.0
+   },
+   "big_requests": {
+    "score": 73.4,
+    "loss_rate": 0.174,
+    "good_served": 0.396,
+    "profit_team": -1782625.0
+   },
+   "organiser_like": {
+    "score": 55.6,
+    "loss_rate": 0.1506,
+    "good_served": 0.518,
+    "profit_team": -3540600.0
+   },
+   "organisers_sample": {
+    "score": 72.1,
+    "loss_rate": 0.0,
+    "good_served": 0.5,
+    "profit_team": 775.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.51,
+    "profit_team": 106850.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 1464,
+   "served_ladder": 2061,
+   "credit_good": 18381500,
+   "credit_good_ladder": 32379000,
+   "overextended": 401,
+   "overextended_ladder": 1624,
+   "approved": 4693,
+   "newly_served": 158,
+   "lost_vs_ladder": 755,
+   "churn_declined": 24,
+   "churn_walked": 1246
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 1796,
+   "served_ladder": 2873,
+   "credit_good": 21383000,
+   "credit_good_ladder": 45568500,
+   "overextended": 425,
+   "overextended_ladder": 1186,
+   "approved": 4732,
+   "newly_served": 87,
+   "lost_vs_ladder": 1164,
+   "churn_declined": 39,
+   "churn_walked": 1577
+  }
+ },
+ "bandit_thompson": {
+  "weighted": 78.9,
+  "worlds": {
+   "base": {
+    "score": 83.3,
+    "loss_rate": 0.0401,
+    "good_served": 0.269,
+    "profit_team": 45700.0
+   },
+   "noisy": {
+    "score": 78.0,
+    "loss_rate": 0.0763,
+    "good_served": 0.243,
+    "profit_team": -268900.0
+   },
+   "harsh": {
+    "score": 92.1,
+    "loss_rate": 0.1597,
+    "good_served": 0.392,
+    "profit_team": -990050.0
+   },
+   "lenient": {
+    "score": 63.7,
+    "loss_rate": 0.0242,
+    "good_served": 0.211,
+    "profit_team": 166725.0
+   },
+   "strict_accept": {
+    "score": 83.0,
+    "loss_rate": 0.022,
+    "good_served": 0.149,
+    "profit_team": 79125.0
+   },
+   "loose_accept": {
+    "score": 83.2,
+    "loss_rate": 0.0557,
+    "good_served": 0.325,
+    "profit_team": -108975.0
+   },
+   "inflated_income": {
+    "score": 85.0,
+    "loss_rate": 0.0329,
+    "good_served": 0.268,
+    "profit_team": 103325.0
+   },
+   "big_requests": {
+    "score": 85.4,
+    "loss_rate": 0.0519,
+    "good_served": 0.215,
+    "profit_team": -26600.0
+   },
+   "organiser_like": {
+    "score": 77.1,
+    "loss_rate": 0.0361,
+    "good_served": 0.298,
+    "profit_team": 102800.0
+   },
+   "organisers_sample": {
+    "score": 64.6,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.08,
+    "profit_team": 12250.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 778,
+   "served_ladder": 2061,
+   "credit_good": 7129000,
+   "credit_good_ladder": 32379000,
+   "overextended": 49,
+   "overextended_ladder": 1624,
+   "approved": 4321,
+   "newly_served": 68,
+   "lost_vs_ladder": 1351,
+   "churn_declined": 243,
+   "churn_walked": 1855
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 1031,
+   "served_ladder": 2873,
+   "credit_good": 9231000,
+   "credit_good_ladder": 45568500,
+   "overextended": 25,
+   "overextended_ladder": 1186,
+   "approved": 4319,
+   "newly_served": 17,
+   "lost_vs_ladder": 1859,
+   "churn_declined": 17,
+   "churn_walked": 2411
+  }
+ },
+ "bandit_greedy": {
+  "weighted": 79.1,
+  "worlds": {
+   "base": {
+    "score": 83.6,
+    "loss_rate": 0.0333,
+    "good_served": 0.243,
+    "profit_team": 90625.0
+   },
+   "noisy": {
+    "score": 78.4,
+    "loss_rate": 0.073,
+    "good_served": 0.219,
+    "profit_team": -208450.0
+   },
+   "harsh": {
+    "score": 93.2,
+    "loss_rate": 0.1379,
+    "good_served": 0.355,
+    "profit_team": -678500.0
+   },
+   "lenient": {
+    "score": 63.5,
+    "loss_rate": 0.0262,
+    "good_served": 0.19,
+    "profit_team": 131375.0
+   },
+   "strict_accept": {
+    "score": 83.0,
+    "loss_rate": 0.0213,
+    "good_served": 0.138,
+    "profit_team": 72350.0
+   },
+   "loose_accept": {
+    "score": 83.4,
+    "loss_rate": 0.0544,
+    "good_served": 0.283,
+    "profit_team": -77950.0
+   },
+   "inflated_income": {
+    "score": 85.0,
+    "loss_rate": 0.0311,
+    "good_served": 0.237,
+    "profit_team": 99800.0
+   },
+   "big_requests": {
+    "score": 85.3,
+    "loss_rate": 0.057,
+    "good_served": 0.195,
+    "profit_team": -42275.0
+   },
+   "organiser_like": {
+    "score": 77.2,
+    "loss_rate": 0.0342,
+    "good_served": 0.264,
+    "profit_team": 104325.0
+   },
+   "organisers_sample": {
+    "score": 64.6,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.08,
+    "profit_team": 12250.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 703,
+   "served_ladder": 2061,
+   "credit_good": 6322500,
+   "credit_good_ladder": 32379000,
+   "overextended": 43,
+   "overextended_ladder": 1624,
+   "approved": 3916,
+   "newly_served": 59,
+   "lost_vs_ladder": 1417,
+   "churn_declined": 470,
+   "churn_walked": 1706
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 915,
+   "served_ladder": 2873,
+   "credit_good": 7861500,
+   "credit_good_ladder": 45568500,
+   "overextended": 21,
+   "overextended_ladder": 1186,
+   "approved": 3893,
+   "newly_served": 14,
+   "lost_vs_ladder": 1972,
+   "churn_declined": 351,
+   "churn_walked": 2195
+  }
+ },
+ "layered (submitted)": {
+  "weighted": 80.4,
+  "worlds": {
+   "base": {
+    "score": 84.0,
+    "loss_rate": 0.0345,
+    "good_served": 0.405,
+    "profit_team": 176900.0
+   },
+   "noisy": {
+    "score": 76.9,
+    "loss_rate": 0.0793,
+    "good_served": 0.343,
+    "profit_team": -494675.0
+   },
+   "harsh": {
+    "score": 88.0,
+    "loss_rate": 0.1907,
+    "good_served": 0.501,
+    "profit_team": -2171325.0
+   },
+   "lenient": {
+    "score": 65.6,
+    "loss_rate": 0.0175,
+    "good_served": 0.314,
+    "profit_team": 414825.0
+   },
+   "strict_accept": {
+    "score": 83.0,
+    "loss_rate": 0.036,
+    "good_served": 0.249,
+    "profit_team": 71550.0
+   },
+   "loose_accept": {
+    "score": 84.6,
+    "loss_rate": 0.0359,
+    "good_served": 0.466,
+    "profit_team": 179850.0
+   },
+   "inflated_income": {
+    "score": 84.5,
+    "loss_rate": 0.0467,
+    "good_served": 0.401,
+    "profit_team": -20975.0
+   },
+   "big_requests": {
+    "score": 84.6,
+    "loss_rate": 0.0637,
+    "good_served": 0.305,
+    "profit_team": -137975.0
+   },
+   "organiser_like": {
+    "score": 79.8,
+    "loss_rate": 0.0168,
+    "good_served": 0.439,
+    "profit_team": 556225.0
+   },
+   "organisers_sample": {
+    "score": 70.4,
+    "loss_rate": 0.0,
+    "good_served": 0.25,
+    "profit_team": 600.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.43,
+    "profit_team": 87425.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 1173,
+   "served_ladder": 2061,
+   "credit_good": 13728000,
+   "credit_good_ladder": 32379000,
+   "overextended": 84,
+   "overextended_ladder": 1624,
+   "approved": 4834,
+   "newly_served": 121,
+   "lost_vs_ladder": 1009,
+   "churn_declined": 6,
+   "churn_walked": 1685
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 1521,
+   "served_ladder": 2873,
+   "credit_good": 17044500,
+   "credit_good_ladder": 45568500,
+   "overextended": 59,
+   "overextended_ladder": 1186,
+   "approved": 4848,
+   "newly_served": 26,
+   "lost_vs_ladder": 1378,
+   "churn_declined": 0,
+   "churn_walked": 1944
+  }
+ },
+ "decline_all": {
+  "weighted": 78.7,
+  "worlds": {
+   "base": {
+    "score": 83.1,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "noisy": {
+    "score": 79.4,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "harsh": {
+    "score": 95.5,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "lenient": {
+    "score": 62.5,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "strict_accept": {
+    "score": 82.5,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "loose_accept": {
+    "score": 83.7,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "inflated_income": {
+    "score": 84.6,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "big_requests": {
+    "score": 85.5,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "organiser_like": {
+    "score": 76.5,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "organisers_sample": {
+    "score": 64.6,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   },
+   "our_adversarial_suite": {
+    "score": 0.0,
+    "loss_rate": 0.0,
+    "good_served": 0.0,
+    "profit_team": 0.0
+   }
+  },
+  "impact_base": {
+   "good": 2893,
+   "served": 0,
+   "served_ladder": 2061,
+   "credit_good": 0,
+   "credit_good_ladder": 32379000,
+   "overextended": 0,
+   "overextended_ladder": 1624,
+   "approved": 0,
+   "newly_served": 0,
+   "lost_vs_ladder": 2061,
+   "churn_declined": 2893,
+   "churn_walked": 0
+  },
+  "impact_organiser_like": {
+   "good": 3465,
+   "served": 0,
+   "served_ladder": 2873,
+   "credit_good": 0,
+   "credit_good_ladder": 45568500,
+   "overextended": 0,
+   "overextended_ladder": 1186,
+   "approved": 0,
+   "newly_served": 0,
+   "lost_vs_ladder": 2873,
+   "churn_declined": 3465,
+   "churn_walked": 0
+  }
+ },
+ "ablation": [
+  {
+   "variant": "layered (submitted)",
+   "weighted": 80.4,
+   "organiser_like": 79.8,
+   "other_worlds": 81.4,
+   "base_loss_rate": 0.0345,
+   "base_good_served": 0.405
+  },
+  {
+   "variant": "- no hard rules",
+   "weighted": 80.4,
+   "organiser_like": 79.8,
+   "other_worlds": 81.4,
+   "base_loss_rate": 0.035,
+   "base_good_served": 0.405
+  },
+  {
+   "variant": "+ decline every running loan (old rule)",
+   "weighted": 81.0,
+   "organiser_like": 80.8,
+   "other_worlds": 81.4,
+   "base_loss_rate": 0.0353,
+   "base_good_served": 0.394
+  },
+  {
+   "variant": "- no lateness shrink",
+   "weighted": 77.2,
+   "organiser_like": 77.6,
+   "other_worlds": 76.5,
+   "base_loss_rate": 0.0881,
+   "base_good_served": 0.467
+  },
+  {
+   "variant": "- no income ceiling",
+   "weighted": 69.4,
+   "organiser_like": 67.0,
+   "other_worlds": 73.1,
+   "base_loss_rate": 0.1143,
+   "base_good_served": 0.418
+  },
+  {
+   "variant": "- no safety haircut",
+   "weighted": 61.4,
+   "organiser_like": 71.2,
+   "other_worlds": 46.8,
+   "base_loss_rate": 0.1811,
+   "base_good_served": 0.708
+  },
+  {
+   "variant": "- single haircut 0.58",
+   "weighted": 80.4,
+   "organiser_like": 79.6,
+   "other_worlds": 81.5,
+   "base_loss_rate": 0.0334,
+   "base_good_served": 0.382
+  },
+  {
+   "variant": "+ upsizing to 1.5x request",
+   "weighted": 80.4,
+   "organiser_like": 80.0,
+   "other_worlds": 81.1,
+   "base_loss_rate": 0.0361,
+   "base_good_served": 0.403
+  }
+ ],
+ "learning_curve_avg_reward_per_2000": {
+  "thompson": [
+   -0.0354,
+   -0.0167,
+   -0.0104,
+   -0.0064,
+   -0.0038,
+   -0.0035,
+   -0.0051,
+   -0.0034,
+   -0.0046,
+   -0.0013,
+   -0.0048,
+   -0.0045,
+   -0.0015,
+   -0.0016,
+   -0.004,
+   -0.0008,
+   -0.0024,
+   -0.0017,
+   -0.0003,
+   -0.001,
+   0.0009,
+   -0.0019,
+   -0.0009,
+   0.0006,
+   -0.0022,
+   0.0013,
+   0.0012,
+   0.0012,
+   -0.0038,
+   0.0008
+  ],
+  "greedy": [
+   -0.0234,
+   -0.0049,
+   0.0035,
+   0.0024,
+   0.0039,
+   -0.0002,
+   0.0023,
+   0.0051,
+   0.0038,
+   0.004,
+   0.0031,
+   0.0039,
+   0.0052,
+   0.0048,
+   0.0059,
+   0.004,
+   0.0039,
+   0.0038,
+   0.0047,
+   0.005,
+   0.0044,
+   0.0051,
+   0.005,
+   0.0042,
+   0.0045,
+   0.0049,
+   0.0052,
+   0.0044,
+   0.0006,
+   0.0059
+  ],
+  "layered": [
+   0.0068,
+   0.0067,
+   0.0074,
+   0.0065,
+   0.0065,
+   0.0049,
+   0.0034,
+   0.0042,
+   0.0062,
+   0.0058,
+   0.003,
+   0.0059,
+   0.0062,
+   0.0067,
+   0.0066,
+   0.007,
+   0.0045,
+   0.0042,
+   0.0044,
+   0.0062,
+   0.0053,
+   0.0042,
+   0.006,
+   0.0028,
+   0.0043,
+   0.0076,
+   0.0056,
+   0.0053,
+   0.0002,
+   0.0068
+  ],
+  "ladder": [
+   -0.1993,
+   -0.2039,
+   -0.2095,
+   -0.19,
+   -0.2018,
+   -0.202,
+   -0.2119,
+   -0.1917,
+   -0.2154,
+   -0.1955,
+   -0.2157,
+   -0.1901,
+   -0.1953,
+   -0.1948,
+   -0.2078,
+   -0.1796,
+   -0.2197,
+   -0.1895,
+   -0.1912,
+   -0.1931,
+   -0.1872,
+   -0.2068,
+   -0.1845,
+   -0.2016,
+   -0.2096,
+   -0.1898,
+   -0.1944,
+   -0.1996,
+   -0.2144,
+   -0.207
+  ]
+ },
+ "bandit_learned_actions": {
+  "thompson": {
+   "0": 1.1,
+   "1": 0.0,
+   "3": 1.1,
+   "4": 0.0,
+   "6": 0.8,
+   "7": 0.0,
+   "9": 0.8,
+   "10": 0.0,
+   "12": 0.8,
+   "13": 0.5,
+   "15": 0.8,
+   "16": 0.0,
+   "18": 0.8,
+   "19": 0.0,
+   "21": 0.8,
+   "22": 0.0,
+   "24": 0.8,
+   "25": 0.0,
+   "27": 0.5,
+   "28": 0.0,
+   "30": 0.8,
+   "31": 0.0,
+   "33": 0.5,
+   "34": 0.0,
+   "36": 0.0,
+   "37": 0.0,
+   "38": 0.0,
+   "39": 0.5,
+   "40": 0.0,
+   "41": 0.0,
+   "42": 0.5,
+   "43": 0.0,
+   "44": 0.0
+  },
+  "greedy": {
+   "0": 1.1,
+   "1": 0.0,
+   "3": 1.1,
+   "4": 0.0,
+   "6": 0.8,
+   "7": 0.0,
+   "9": 0.0,
+   "10": 0.0,
+   "12": 0.8,
+   "13": 0.0,
+   "15": 0.5,
+   "16": 0.0,
+   "18": 0.8,
+   "19": 0.0,
+   "21": 0.8,
+   "22": 0.0,
+   "24": 0.5,
+   "25": 0.0,
+   "27": 0.5,
+   "28": 0.0,
+   "30": 0.5,
+   "31": 0.0,
+   "33": 0.5,
+   "34": 0.5,
+   "36": 0.0,
+   "37": 0.0,
+   "38": 0.0,
+   "39": 0.5,
+   "40": 0.0,
+   "41": 0.0,
+   "42": 0.5,
+   "43": 0.0,
+   "44": 0.0
+  }
+ }
+}

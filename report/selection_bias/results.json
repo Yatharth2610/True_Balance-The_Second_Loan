@@ -1,0 +1,141 @@
+{
+ "n_finished_loans_used": 400000,
+ "overall_bad_rate": 0.199015,
+ "experiment": {
+  "old_policy": "approve if credit score >= 690 and debt-to-income <= 20%",
+  "approval_rate": 0.3126075,
+  "bad_rate_approved": 0.13231448381756675,
+  "bad_rate_declined_true": 0.22934858905210634,
+  "methods": {
+   "Accepted loans only (no correction)": {
+    "declined_applicants": {
+     "mean_predicted": 0.18610757910358935,
+     "actual": 0.22934858905210634,
+     "auc": 0.5945520880889817,
+     "gap_points": -4.324100994851698
+    },
+    "all_applicants": {
+     "mean_predicted": 0.1692788445604552,
+     "actual": 0.199015,
+     "auc": 0.62329510056828,
+     "gap_points": -2.9736155439544802
+    }
+   },
+   "Parceling, k = 1.0": {
+    "declined_applicants": {
+     "mean_predicted": 0.1851007455649169,
+     "actual": 0.22934858905210634,
+     "auc": 0.5944348956619239,
+     "gap_points": -4.424784348718943
+    },
+    "all_applicants": {
+     "mean_predicted": 0.16850794480999962,
+     "actual": 0.199015,
+     "auc": 0.6230338462807214,
+     "gap_points": -3.0507055190000383
+    }
+   },
+   "Parceling, k = 1.5": {
+    "declined_applicants": {
+     "mean_predicted": 0.266876596771665,
+     "actual": 0.22934858905210634,
+     "auc": 0.6020247611761591,
+     "gap_points": 3.752800771955864
+    },
+    "all_applicants": {
+     "mean_predicted": 0.2334027880889127,
+     "actual": 0.199015,
+     "auc": 0.6294537086549348,
+     "gap_points": 3.4387788088912714
+    }
+   },
+   "Parceling, k = 2.0": {
+    "declined_applicants": {
+     "mean_predicted": 0.3474657976877242,
+     "actual": 0.22934858905210634,
+     "auc": 0.6032103818157142,
+     "gap_points": 11.811720863561783
+    },
+    "all_applicants": {
+     "mean_predicted": 0.2974442680779398,
+     "actual": 0.199015,
+     "auc": 0.6302441769122606,
+     "gap_points": 9.842926807793978
+    }
+   },
+   "Fuzzy augmentation": {
+    "declined_applicants": {
+     "mean_predicted": 0.18611883602703094,
+     "actual": 0.22934858905210634,
+     "auc": 0.5945110056425442,
+     "gap_points": -4.3229753025075395
+    },
+    "all_applicants": {
+     "mean_predicted": 0.1693073386974079,
+     "actual": 0.199015,
+     "auc": 0.623260552238075,
+     "gap_points": -2.9707661302592085
+    }
+   },
+   "Reweighting by 1/P(approve)": {
+    "declined_applicants": {
+     "mean_predicted": 0.2056118928222509,
+     "actual": 0.22934858905210634,
+     "auc": 0.6060322655596303,
+     "gap_points": -2.373669622985544
+    },
+    "all_applicants": {
+     "mean_predicted": 0.18330861059350623,
+     "actual": 0.199015,
+     "auc": 0.6320641726280316,
+     "gap_points": -1.570638940649377
+    }
+   },
+   "Reference: model trained on everyone": {
+    "declined_applicants": {
+     "mean_predicted": 0.22815317616730418,
+     "actual": 0.22934858905210634,
+     "auc": 0.6098194298242127,
+     "gap_points": -0.1195412884802155
+    },
+    "all_applicants": {
+     "mean_predicted": 0.1990033046377524,
+     "actual": 0.199015,
+     "auc": 0.6344200429331854,
+     "gap_points": -0.001169536224759904
+    }
+   }
+  }
+ },
+ "real_rejects": {
+  "n_rejected_with_score": 400000,
+  "rejected_median_score": 637.0,
+  "accepted_median_score": 690.0,
+  "methods": {
+   "Accepted loans only (no correction)": {
+    "rejected_mean_predicted_default": 0.38414862455485915,
+    "accepted_mean_predicted_default": 0.1990033046377524
+   },
+   "Parceling, k = 1.0": {
+    "rejected_mean_predicted_default": 0.3844291958231067,
+    "accepted_mean_predicted_default": 0.19901746859993222
+   },
+   "Parceling, k = 1.5": {
+    "rejected_mean_predicted_default": 0.5412713851094249,
+    "accepted_mean_predicted_default": 0.22488428290655457
+   },
+   "Parceling, k = 2.0": {
+    "rejected_mean_predicted_default": 0.6498572024858772,
+    "accepted_mean_predicted_default": 0.2532408076121787
+   },
+   "Fuzzy augmentation": {
+    "rejected_mean_predicted_default": 0.38417075002985535,
+    "accepted_mean_predicted_default": 0.19901767851157934
+   },
+   "Reweighting by 1/P(approve)": {
+    "rejected_mean_predicted_default": 0.3895478633430828,
+    "accepted_mean_predicted_default": 0.19952932544456978
+   }
+  }
+ }
+}

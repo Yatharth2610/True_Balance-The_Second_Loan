@@ -1,0 +1,19 @@
+# Demo video script (about 4 minutes)
+
+Record the deck full-screen (`report/deck.pdf`) with your voice over it. One short live clip of `run.py` is enough for the demo. Each slide shows its number; times are targets.
+
+| Time | Slide | Say | On screen |
+| --- | --- | --- | --- |
+| 0:00–0:15 | 1 | "I'm Raghav Kapoor from IIT Guwahati. This is my solution to The Second Loan: how much to lend a borrower coming back for a second loan." | Title slide |
+| 0:15–0:45 | 2 | "The scoring is lopsided. A good loan earns 5% of the offer; a default loses 50%. So one default wipes out ten good loans, and an offer only pays when you're 91% sure the borrower can repay it. The organisers' ladder lends to borrowers with running and late loans, and it loses money. On the sample, declining everyone beats it." | Point to +5% / −50% / 91% |
+| 0:45–1:25 | 3 | "So my policy has six steps. Decline the clear risks: a written-off loan, or a running loan that's late. Estimate capacity from the repayment record, about twice the largest repaid loan, shrunk for lateness. Cap it with RBI's rule that repayments stay within half of income. Then lend only 58 to 60% of that, because of the 10-to-1 payoff. Never more than asked. For this sample borrower, that's ₹6,000 of the ₹15,000 requested." | Walk across the six boxes, then the example |
+| 1:25–1:50 | Live demo | "Here it is running. One command, no packages, the same output every time." Type `python run.py --input tools/fixtures/sample.jsonl --output offers.csv`, open `offers.csv`. | Terminal, then the CSV |
+| 1:50–2:15 | 4 | "Against the ladder, static risk tiers and a learning bandit, across nine simulated worlds, this policy scores best overall and in the world closest to the organisers' data, while holding losses at 3.5% of money lent; the ladder loses 26%." | Highlight the green row |
+| 2:15–2:35 | 5–6 | "The safety haircut and the income ceiling do most of the work. And here's who's better off: 84 people get a loan they can't repay instead of 1,624. The cost is real: we serve 40% of creditworthy borrowers, not 71%." | Bars, then the three numbers |
+| 2:35–2:55 | 7 | "Every decision comes with three plain sentences in English and Hindi: what we decided, why, and one thing the borrower can do. No threats, no promises, checked automatically." | Read the Hindi line aloud |
+| 2:55–3:20 | 8–9 | "I trained a calibrated risk model on Home Credit. It ranked risk, but it added no profit and would have treated women unfairly, so it ships switched off; my audit also found and fixed a data leak in its training features. A fairness audit on 266,000 real loans found one unfair rule, declining every running loan, so I dropped it. On-time running loans turned out to be the safest borrowers." | Charts on slides 8 and 9 |
+| 3:20–3:40 | 10 | "Lenders only see outcomes for loans they approve. On Lending Club I tested whether reject inference fixes that, against real outcomes. Most methods just move the guess; reweighting halves the error. So I'd reweight, and fund a small exploration budget for borderline declines." | Reject-inference chart |
+| 3:40–3:55 | 11 | "My 100 test cases follow one rule backed by Home Credit: capacity is about twice the largest repaid loan. Common shortcuts score zero: 15 of the 17 policies I imitated, and 61 of 63 I never tuned against." | 15 / 17 and 61 / 63 |
+| 3:55–4:15 | 12 | "How close is this to the best possible? In the base world, 85.1 against a ceiling of 85.4. In the organiser-like world I chose to leave about five points, because bolder offers would collapse other worlds, and that bet rests on five sample cases. Everything here reproduces from the repository. Thank you." | Limits slide |
+
+**Recording tips.** Keep each sentence short and pause between slides; aim for 3:45–4:30 (the rules allow 3–5 minutes). Do one practice run with a timer. Make sure `offers.csv` is visible long enough to read one Hindi reason.

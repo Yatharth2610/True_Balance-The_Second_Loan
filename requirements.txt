@@ -1,0 +1,2 @@
+# run.py needs no third-party packages (Layer 3 is off).
+# To switch Layer 3 on (ml_beta > 0 in policy/core.py), add: lightgbm>=4.0 and numpy

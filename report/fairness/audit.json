@@ -1,0 +1,559 @@
+{
+ "synthetic_audit_world": {
+  "by_gender": {
+   "F": {
+    "n": 3668,
+    "approval_rate": 0.9651,
+    "mean_offer_to_request": 0.5066,
+    "creditworthy_served_rate": 0.3747,
+    "offer_to_capacity_creditworthy": 0.5205,
+    "overextension_rate_accepted": 0.0664,
+    "income_ceiling_binding": 0.06
+   },
+   "M": {
+    "n": 16332,
+    "approval_rate": 0.9702,
+    "mean_offer_to_request": 0.5183,
+    "creditworthy_served_rate": 0.405,
+    "offer_to_capacity_creditworthy": 0.5212,
+    "overextension_rate_accepted": 0.0727,
+    "income_ceiling_binding": 0.0391
+   }
+  },
+  "by_region": {
+   "East": {
+    "n": 3971,
+    "approval_rate": 0.97,
+    "mean_offer_to_request": 0.5222,
+    "creditworthy_served_rate": 0.4166,
+    "offer_to_capacity_creditworthy": 0.525,
+    "overextension_rate_accepted": 0.0685,
+    "income_ceiling_binding": 0.0546
+   },
+   "North": {
+    "n": 4003,
+    "approval_rate": 0.9695,
+    "mean_offer_to_request": 0.5134,
+    "creditworthy_served_rate": 0.3898,
+    "offer_to_capacity_creditworthy": 0.5197,
+    "overextension_rate_accepted": 0.0619,
+    "income_ceiling_binding": 0.0375
+   },
+   "North-East": {
+    "n": 3946,
+    "approval_rate": 0.9655,
+    "mean_offer_to_request": 0.5118,
+    "creditworthy_served_rate": 0.3986,
+    "offer_to_capacity_creditworthy": 0.5255,
+    "overextension_rate_accepted": 0.0774,
+    "income_ceiling_binding": 0.0517
+   },
+   "South": {
+    "n": 3968,
+    "approval_rate": 0.9698,
+    "mean_offer_to_request": 0.5204,
+    "creditworthy_served_rate": 0.4007,
+    "offer_to_capacity_creditworthy": 0.5169,
+    "overextension_rate_accepted": 0.0714,
+    "income_ceiling_binding": 0.0376
+   },
+   "West": {
+    "n": 4112,
+    "approval_rate": 0.9713,
+    "mean_offer_to_request": 0.5132,
+    "creditworthy_served_rate": 0.3919,
+    "offer_to_capacity_creditworthy": 0.5183,
+    "overextension_rate_accepted": 0.0788,
+    "income_ceiling_binding": 0.0336
+   }
+  },
+  "offer_ratio_gap_raw": {
+   "female": {
+    "coef": -0.011728050878285965,
+    "se": 0.004731865514430325,
+    "lo": -0.021002507286569404,
+    "hi": -0.002453594470002528
+   },
+   "region_North": {
+    "coef": 0.0017309575664067704,
+    "se": 0.005826194640120962,
+    "lo": -0.009688383928230316,
+    "hi": 0.013150299061043856
+   },
+   "region_South": {
+    "coef": 0.008698379341337376,
+    "se": 0.00587768842439842,
+    "lo": -0.002821889970483526,
+    "hi": 0.020218648653158276
+   },
+   "region_East": {
+    "coef": 0.010509548128115047,
+    "se": 0.005883333261194216,
+    "lo": -0.0010217850638256157,
+    "hi": 0.02204088132005571
+   },
+   "region_West": {
+    "coef": 0.0014212633165755512,
+    "se": 0.005808777334866212,
+    "lo": -0.009963940259762225,
+    "hi": 0.012806466892913327
+   }
+  },
+  "offer_ratio_gap_risk_controlled": {
+   "female": {
+    "coef": -0.006875499785161554,
+    "se": 0.002827113358531314,
+    "lo": -0.01241664196788293,
+    "hi": -0.001334357602440179
+   },
+   "region_North": {
+    "coef": -0.002448414373280673,
+    "se": 0.003429822707696019,
+    "lo": -0.009170866880364871,
+    "hi": 0.004274038133803524
+   },
+   "region_South": {
+    "coef": -0.0003752644801587948,
+    "se": 0.0034855357817241968,
+    "lo": -0.00720691461233822,
+    "hi": 0.0064563856520206304
+   },
+   "region_East": {
+    "coef": 0.004498363891349444,
+    "se": 0.0035332200153067577,
+    "lo": -0.002426747338651801,
+    "hi": 0.011423475121350689
+   },
+   "region_West": {
+    "coef": -0.0036826763503445895,
+    "se": 0.0034604700244678034,
+    "lo": -0.010465197598301484,
+    "hi": 0.003099844897612305
+   }
+  },
+  "offer_ratio_gap_risk_and_tier_controlled": {
+   "female": {
+    "coef": -0.006877812244970805,
+    "se": 0.0028268036146083986,
+    "lo": -0.012418347329603265,
+    "hi": -0.0013372771603383437
+   },
+   "region_North": {
+    "coef": -0.004354274663536037,
+    "se": 0.0034928661471869474,
+    "lo": -0.011200292312022454,
+    "hi": 0.00249174298495038
+   },
+   "region_South": {
+    "coef": -0.0025920385467052692,
+    "se": 0.003565062137598034,
+    "lo": -0.009579560336397416,
+    "hi": 0.0043954832429868775
+   },
+   "region_East": {
+    "coef": 0.0036208248344982777,
+    "se": 0.0035464223452013745,
+    "lo": -0.0033301629620964158,
+    "hi": 0.010571812631092971
+   },
+   "region_West": {
+    "coef": -0.005999997796266754,
+    "se": 0.003563682618296402,
+    "lo": -0.0129848157281277,
+    "hi": 0.0009848201355941938
+   }
+  },
+  "served_rate_by_capacity_band": {
+   "Q1 lowest": {
+    "F": 0.1261,
+    "M": 0.1396
+   },
+   "Q2": {
+    "F": 0.1958,
+    "M": 0.218
+   },
+   "Q3": {
+    "F": 0.3477,
+    "M": 0.3519
+   },
+   "Q4": {
+    "F": 0.4545,
+    "M": 0.514
+   },
+   "Q5 highest": {
+    "F": 0.7705,
+    "M": 0.7971
+   }
+  }
+ },
+ "home_credit_real": {
+  "by_gender": {
+   "F": {
+    "n": 174447,
+    "approval_rate": 0.8426,
+    "mean_offer_to_request": 0.3282,
+    "actual_default": 0.0126,
+    "income_ceiling_binding": 0.6994,
+    "offer_to_request_among_repaid": 0.3282
+   },
+   "M": {
+    "n": 91542,
+    "approval_rate": 0.8632,
+    "mean_offer_to_request": 0.3959,
+    "actual_default": 0.0132,
+    "income_ceiling_binding": 0.6724,
+    "offer_to_request_among_repaid": 0.396
+   }
+  },
+  "by_region": {
+   "1": {
+    "n": 22866,
+    "approval_rate": 0.8467,
+    "mean_offer_to_request": 0.3485,
+    "actual_default": 0.0127,
+    "income_ceiling_binding": 0.6712,
+    "offer_to_request_among_repaid": 0.3482
+   },
+   "2": {
+    "n": 202104,
+    "approval_rate": 0.8502,
+    "mean_offer_to_request": 0.3544,
+    "actual_default": 0.0131,
+    "income_ceiling_binding": 0.6893,
+    "offer_to_request_among_repaid": 0.3545
+   },
+   "3": {
+    "n": 41019,
+    "approval_rate": 0.8492,
+    "mean_offer_to_request": 0.3388,
+    "actual_default": 0.0115,
+    "income_ceiling_binding": 0.7046,
+    "offer_to_request_among_repaid": 0.3388
+   }
+  },
+  "offer_ratio_gap_raw": {
+   "female": {
+    "coef": -0.06776623968749741,
+    "se": 0.0012175289660033726,
+    "lo": -0.07015259646086403,
+    "hi": -0.0653798829141308
+   },
+   "region_rating_1": {
+    "coef": -0.00806199745065205,
+    "se": 0.0020372057820505587,
+    "lo": -0.012054920783471146,
+    "hi": -0.004069074117832955
+   },
+   "region_rating_3": {
+    "coef": -0.014909676286181619,
+    "se": 0.001541554155708159,
+    "lo": -0.01793112243136961,
+    "hi": -0.011888230140993626
+   }
+  },
+  "offer_ratio_gap_risk_controlled": {
+   "female": {
+    "coef": -0.05548901486684807,
+    "se": 0.0010454223811918316,
+    "lo": -0.05753804273398406,
+    "hi": -0.05343998699971208
+   },
+   "region_rating_1": {
+    "coef": -0.003738434663819901,
+    "se": 0.0017460053902329,
+    "lo": -0.007160605228676385,
+    "hi": -0.00031626409896341745
+   },
+   "region_rating_3": {
+    "coef": -0.01395716531745043,
+    "se": 0.0013242882915187099,
+    "lo": -0.016552770368827102,
+    "hi": -0.011361560266073758
+   }
+  },
+  "proxy_test_auc_predicting_female": {
+   "all_policy_inputs": 0.652,
+   "without_income": 0.525
+  },
+  "sensitivity_female_gap": {
+   "Home Credit loan sizes (as above)": {
+    "raw": {
+     "coef": -0.06778129127099493,
+     "se": 0.0012173904946576808,
+     "lo": -0.07016737664052398,
+     "hi": -0.06539520590146587
+    },
+    "risk_only": {
+     "coef": -0.06621644049511537,
+     "se": 0.0011873417852780377,
+     "lo": -0.06854363039426033,
+     "hi": -0.0638892505959704
+    },
+    "risk_controlled": {
+     "coef": -0.05548901486684807,
+     "se": 0.0010454223811918316,
+     "lo": -0.05753804273398406,
+     "hi": -0.05343998699971208
+    },
+    "mean_offer_ratio": 0.35148290281241124
+   },
+   "True Balance-sized loans (submitted policy)": {
+    "raw": {
+     "coef": -0.024695509519845105,
+     "se": 0.0015687036360762614,
+     "lo": -0.02777016864655458,
+     "hi": -0.021620850393135632
+    },
+    "risk_only": {
+     "coef": -0.021770290451455843,
+     "se": 0.0014807157013402034,
+     "lo": -0.024672493226082642,
+     "hi": -0.018868087676829043
+    },
+    "risk_controlled": {
+     "coef": -0.003396847300271566,
+     "se": 0.0011281727905527535,
+     "lo": -0.005608065969754963,
+     "hi": -0.0011856286307881693
+    },
+    "mean_offer_ratio": 0.6259037022506219
+   },
+   "True Balance-sized, old rule: decline every running loan": {
+    "raw": {
+     "coef": -0.02934955295727069,
+     "se": 0.0017756987630617488,
+     "lo": -0.032829922532871716,
+     "hi": -0.025869183381669665
+    },
+    "risk_only": {
+     "coef": -0.030865409132084354,
+     "se": 0.0017581514353311315,
+     "lo": -0.034311385945333374,
+     "hi": -0.027419432318835337
+    },
+    "risk_controlled": {
+     "coef": -0.003455939206759422,
+     "se": 0.0009173952962349423,
+     "lo": -0.005254033987379909,
+     "hi": -0.0016578444261389352
+    },
+    "mean_offer_ratio": 0.48330765609677223
+   },
+   "True Balance-sized, no income ceiling": {
+    "raw": {
+     "coef": -0.0222027393716921,
+     "se": 0.001572943620242852,
+     "lo": -0.02528570886736809,
+     "hi": -0.01911976987601611
+    },
+    "risk_only": {
+     "coef": -0.019250829565864908,
+     "se": 0.001483855955494515,
+     "lo": -0.022159187238634158,
+     "hi": -0.016342471893095657
+    },
+    "risk_controlled": {
+     "coef": -0.0008025924570358445,
+     "se": 0.001127390423501472,
+     "lo": -0.0030122776870987297,
+     "hi": 0.0014070927730270408
+    },
+    "mean_offer_ratio": 0.6293206918120899
+   }
+  },
+  "within_risk_decile_true_balance_size": {
+   "1": {
+    "n": 26599,
+    "default": 0.0023,
+    "women": 0.8425,
+    "men": 0.8349,
+    "gap_f_m": 0.0077,
+    "region_1": 0.8307,
+    "region_2": 0.8411,
+    "region_3": 0.8385
+   },
+   "2": {
+    "n": 26599,
+    "default": 0.0047,
+    "women": 0.7396,
+    "men": 0.7539,
+    "gap_f_m": -0.0143,
+    "region_1": 0.7265,
+    "region_2": 0.7466,
+    "region_3": 0.7431
+   },
+   "3": {
+    "n": 26599,
+    "default": 0.0053,
+    "women": 0.6996,
+    "men": 0.7216,
+    "gap_f_m": -0.022,
+    "region_1": 0.6839,
+    "region_2": 0.7122,
+    "region_3": 0.6962
+   },
+   "4": {
+    "n": 26599,
+    "default": 0.0071,
+    "women": 0.6314,
+    "men": 0.6597,
+    "gap_f_m": -0.0283,
+    "region_1": 0.6393,
+    "region_2": 0.6423,
+    "region_3": 0.6374
+   },
+   "5": {
+    "n": 26599,
+    "default": 0.0092,
+    "women": 0.6657,
+    "men": 0.7006,
+    "gap_f_m": -0.035,
+    "region_1": 0.6716,
+    "region_2": 0.6775,
+    "region_3": 0.6828
+   },
+   "6": {
+    "n": 26598,
+    "default": 0.0117,
+    "women": 0.6639,
+    "men": 0.6903,
+    "gap_f_m": -0.0264,
+    "region_1": 0.6663,
+    "region_2": 0.6735,
+    "region_3": 0.6765
+   },
+   "7": {
+    "n": 26599,
+    "default": 0.0132,
+    "women": 0.5955,
+    "men": 0.6122,
+    "gap_f_m": -0.0167,
+    "region_1": 0.5952,
+    "region_2": 0.5996,
+    "region_3": 0.6125
+   },
+   "8": {
+    "n": 26599,
+    "default": 0.0168,
+    "women": 0.5454,
+    "men": 0.5771,
+    "gap_f_m": -0.0316,
+    "region_1": 0.5539,
+    "region_2": 0.5558,
+    "region_3": 0.5612
+   },
+   "9": {
+    "n": 26599,
+    "default": 0.0231,
+    "women": 0.4908,
+    "men": 0.5071,
+    "gap_f_m": -0.0163,
+    "region_1": 0.4741,
+    "region_2": 0.4992,
+    "region_3": 0.4942
+   },
+   "10": {
+    "n": 26599,
+    "default": 0.035,
+    "women": 0.3088,
+    "men": 0.3457,
+    "gap_f_m": -0.0369,
+    "region_1": 0.3027,
+    "region_2": 0.3238,
+    "region_3": 0.3182
+   }
+  },
+  "within_risk_decile_weighted_gap": {
+   "female_minus_male": -0.022,
+   "region1_minus_region2": -0.0127,
+   "region3_minus_region2": -0.0011
+  },
+  "default_by_lateness_band_and_gender": {
+   "0": {
+    "F": {
+     "n": 104501,
+     "default": 0.0082
+    },
+    "M": {
+     "n": 56832,
+     "default": 0.0088
+    }
+   },
+   "1": {
+    "F": {
+     "n": 35843,
+     "default": 0.0114
+    },
+    "M": {
+     "n": 17657,
+     "default": 0.0113
+    }
+   },
+   "2": {
+    "F": {
+     "n": 14390,
+     "default": 0.0224
+    },
+    "M": {
+     "n": 7442,
+     "default": 0.0234
+    }
+   },
+   "3": {
+    "F": {
+     "n": 13226,
+     "default": 0.0297
+    },
+    "M": {
+     "n": 6679,
+     "default": 0.0311
+    }
+   },
+   "4": {
+    "F": {
+     "n": 6487,
+     "default": 0.0353
+    },
+    "M": {
+     "n": 2932,
+     "default": 0.0413
+    }
+   }
+  },
+  "default_by_running_loan_and_gender": {
+   "no running loan": {
+    "F": {
+     "n": 109252,
+     "default": 0.0141
+    },
+    "M": {
+     "n": 60112,
+     "default": 0.0144
+    }
+   },
+   "running loan, late": {
+    "F": {
+     "n": 27448,
+     "default": 0.0183
+    },
+    "M": {
+     "n": 12517,
+     "default": 0.0201
+    }
+   },
+   "running loan, on time": {
+    "F": {
+     "n": 37747,
+     "default": 0.0042
+    },
+    "M": {
+     "n": 18913,
+     "default": 0.0046
+    }
+   }
+  },
+  "product_scale_factor": 0.1117,
+  "n_loans": 265989,
+  "n_dropped_incomplete": 1
+ }
+}
