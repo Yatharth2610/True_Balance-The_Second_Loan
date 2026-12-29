@@ -1,6 +1,6 @@
 # PS-03 The Second Loan: a layered offer policy
 
-Build for Billions AI Hackathon (True Balance × IIT Guwahati CCD). Solo entry.
+Build for Billions AI Hackathon (True Balance × IIT Guwahati CCD). 
 
 ```
 python run.py --input borrowers.jsonl --output offers.csv
