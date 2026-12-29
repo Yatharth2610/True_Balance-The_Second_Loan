@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Credit console: decision trace, overrides and guardrails</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#C2461F}a:hover{color:#9E3812}
+button,select,input{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #F7F4F1; font-family: 'Inter', 'Noto Sans Devanagari', Arial, sans-serif; color: #2E2E33">
+<div style="background: #2E2E33; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #FFFFFF; flex-shrink: 0"><img src="/_blob/8bb90429ca6c17bb8f4f2bcba5b7fd27" alt="True Balance" style="width: 42px; height: 42px; margin-left: -5px; margin-top: -5px; display: block"></div>
+<span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 19px; font-weight: 700; color: #FFFFFF">Second loan · Credit console</span>
+<span style="font-size: 12px; color: #FFFFFF; background: #4A4A50; border-radius: 999px; padding: 4px 10px">Policy v14 · deterministic: same input, same output</span>
+</div>
+<div style="display: flex; gap: 16px; align-items: center; font-size: 13px; color: #E8E2DD"><span>Queue · Trace · Audit · Fairness</span><span style="background: #EC6540; color: #2E2E33; font-weight: 700; border-radius: 999px; padding: 4px 10px">Analyst</span></div>
+</div>
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">LOSS, % OF MONEY LENT</span><span style="font-size: 12px; font-weight: 700; color: #2E2E33; background: #F1EEEB; border-radius: 999px; padding: 2px 8px">within cap</span></div>
+<div style="display: flex; gap: 8px; align-items: baseline"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">3.5%</span><span style="font-size: 13px; color: #4A4A50">cap 4% · ladder 26.4%</span></div>
+<div style="position: relative; height: 8px; background: #F1EEEB; border-radius: 4px"><div style="width: 58%; height: 8px; background: #EC6540; border-radius: 4px"></div><div style="position: absolute; left: 66%; top: -4px; width: 2px; height: 16px; background: #2E2E33"></div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">CREDITWORTHY BORROWERS SERVED</span>
+<div style="display: flex; gap: 8px; align-items: baseline"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">40%</span><span style="font-size: 13px; color: #4A4A50">ladder 71% · pilot target 50%+</span></div>
+<div style="position: relative; height: 8px; background: #F1EEEB; border-radius: 4px"><div style="width: 40%; height: 8px; background: #EC6540; border-radius: 4px"></div><div style="position: absolute; left: 50%; top: -4px; width: 2px; height: 16px; background: #2E2E33"></div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">LOANS THEY CANNOT REPAY</span>
+<div style="display: flex; gap: 8px; align-items: baseline"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">84</span><span style="font-size: 13px; color: #4A4A50">of 5,000 · ladder 1,624</span></div>
+<div style="position: relative; height: 8px; background: #F1EEEB; border-radius: 4px"><div style="width: 5%; height: 8px; background: #EC6540; border-radius: 4px"></div></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-left: 5px solid #EC6540; border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">GENDER GAP, SAME RISK DECILE</span><span style="font-size: 12px; font-weight: 700; color: #9E3812; background: #FDEDE5; border-radius: 999px; padding: 2px 8px">watch</span></div>
+<div style="display: flex; gap: 8px; align-items: baseline"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">−2.2 pts</span><span style="font-size: 13px; color: #4A4A50">target within ±1</span></div>
+<span style="font-size: 12px; color: #6E6E76">Offer as % of request, women minus men</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 1 1 250px; max-width: 280px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">REQUESTS TODAY</span><span style="font-size: 12px; color: #6E6E76">{{ shown }} of 5</span></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-size: 12px; font-weight: 600; cursor: pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="text-align: left; border: 2px solid {{ c.border }}; background: {{ c.bg }}; border-radius: 10px; padding: 9px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 44px">
+<span style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 14px; font-weight: 700; color: #2E2E33">{{ c.id }}</span><span style="font-size: 13px; color: #4A4A50">asks {{ c.req }}</span></span>
+<span style="font-size: 12px; color: #4A4A50">{{ c.label }}</span>
+<span style="display: flex; justify-content: space-between; width: 100%"><span style="font-size: 14px; font-weight: 700; color: #9E3812">{{ c.offer }} · {{ c.tenure }} mo</span><span style="font-size: 11px; color: #6E6E76">ladder {{ c.ladder }}</span></span>
+</button>
+</sc-for>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">REASON CODES TODAY</span>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span>PARTIAL_HISTORY</span><b>2</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span>PARTIAL_LATE</span><b>1</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span>PARTIAL_ACTIVE</span><b>1</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span>FULL</span><b>1</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #6E6E76"><span>PARTIAL_INCOME · DECLINE_* (6)</span><b>0</b></div>
+<span style="font-size: 11px; color: #6E6E76; line-height: 1.35">11 codes in all, each with a fixed English and Hindi template.</span>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed #D9CFC7; border-radius: 10px; padding: 12px; font-size: 13px; color: #4A4A50">No declines among today’s sample requests.</div>
+</sc-if>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">BORROWER FILE</span><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 700">{{ s.id }} · asks {{ s.req }} over {{ s.ten }} months</span><span style="font-size: 13px; color: #4A4A50">{{ s.profile }} · declared income {{ s.income }} a month</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 12px; color: #6E6E76">Decision</span><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: #C2461F">{{ s.offer }} · {{ s.tenure }} months</span><span style="font-size: 12px; font-weight: 700; color: #9E3812; background: #FDEDE5; border-radius: 999px; padding: 2px 8px">{{ s.code }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">LOAN HISTORY</span>
+<div style="display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap">
+<sc-for list="{{ s.histView }}" as="h" hint-placeholder-count="2">
+<div style="flex: 1 1 150px; border: 1px solid #E8E2DD; border-top: 4px solid {{ h.color }}; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #6E6E76">Loan {{ h.n }} · {{ h.status }}</span><span style="font-size: 15px; font-weight: 700">{{ h.amt }} · {{ h.mo }}</span><span style="font-size: 12px; color: {{ h.lateColor }}; font-weight: 600">{{ h.late }}</span></div>
+</sc-for>
+<div style="flex: 1 1 150px; border: 2px dashed #C2461F; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #6E6E76">Now · request</span><span style="font-size: 15px; font-weight: 700">{{ s.req }} · {{ s.ten }} months</span><span style="font-size: 12px; color: #9E3812; font-weight: 600">ladder would offer {{ s.ladder }}</span></div>
+</div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">DECISION TRACE · FROM REQUEST TO OFFER</span><span style="display: flex; gap: 12px; font-size: 12px; color: #4A4A50"><span style="display: flex; gap: 4px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #C2461F"></span>binding step</span><span style="display: flex; gap: 4px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #F4B49B"></span>checked</span></span></div>
+<sc-for list="{{ s.bars }}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 260px; gap: 12px; align-items: center; padding: 3px 0; border-bottom: 1px solid #F1EEEB">
+<span style="font-size: 13px; font-weight: 600">{{ b.name }}</span>
+<div style="height: 18px; background: #F7F4F1; border-radius: 4px; position: relative"><div style="width: {{ b.w }}; height: 18px; background: {{ b.color }}; border-radius: 4px"></div><span style="position: absolute; left: 8px; top: 0; font-size: 12px; line-height: 18px; font-weight: 700; color: {{ b.textColor }}">{{ b.val }}</span></div>
+<span style="font-size: 12px; color: #4A4A50; line-height: 1.3">{{ b.note }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">REASON SENT TO BORROWER</span>
+<div style="display: flex; background: #F1EEEB; border-radius: 999px; padding: 2px">
+<button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="border: none; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-size: 12px; font-weight: 600; cursor: pointer; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+<button onClick="{{ setHi }}" aria-pressed="{{ isHi }}" style="border: none; border-radius: 999px; padding: 4px 10px; min-height: 28px; font-size: 12px; font-weight: 600; cursor: pointer; background: {{ hiBg }}; color: {{ hiFg }}">हिंदी</button>
+</div></div>
+<span style="font-size: 13px; line-height: 1.5; background: #F7F4F1; border-radius: 8px; padding: 8px 10px">{{ reason }}</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="font-size: 11px; font-weight: 600; background: #F1EEEB; border-radius: 999px; padding: 3px 8px">✓ 3 sentences</span>
+<span style="font-size: 11px; font-weight: 600; background: #F1EEEB; border-radius: 999px; padding: 3px 8px">✓ names the deciding factor</span>
+<span style="font-size: 11px; font-weight: 600; background: #F1EEEB; border-radius: 999px; padding: 3px 8px">✓ a step they control</span>
+<span style="font-size: 11px; font-weight: 600; background: #F1EEEB; border-radius: 999px; padding: 3px 8px">✓ no threats or promises</span>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">OVERRIDE</span>
+<div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4A4A50; min-width: 0">New amount (₹)<input type="number" min="0" step="500" value="{{ ovAmt }}" onChange="{{ setOvAmt }}" style="border: 1px solid #D9CFC7; border-radius: 8px; padding: 6px 8px; font-size: 14px; color: #2E2E33; width: 100%; min-width: 0; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4A4A50; min-width: 0">Reason (required)<select value="{{ ovWhy }}" onChange="{{ setOvWhy }}" style="border: 1px solid #D9CFC7; border-radius: 8px; padding: 6px 8px; font-size: 13px; color: #2E2E33; background: #FFFFFF; width: 100%; min-width: 0; box-sizing: border-box">
+<option value="">Choose…</option>
+<option value="Income verified by payslip">Income verified by payslip</option>
+<option value="Error in loan history">Error in loan history</option>
+<option value="Hardship: borrower asked for less">Hardship: borrower asked for less</option>
+</select></label>
+</div>
+<span style="font-size: 12px; color: {{ ovMsgColor }}">{{ ovMsg }}</span>
+<button onClick="{{ submit }}" disabled="{{ ovLocked }}" style="border: none; background: {{ ovBg }}; color: {{ ovFg }}; border-radius: 999px; padding: 9px; min-height: 38px; font-size: 14px; font-weight: 700; cursor: pointer">Record override</button>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: #6E6E76">AUDIT LOG · APPEND ONLY</span>
+<sc-for list="{{ log }}" as="l" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.35; padding: 3px 0; border-top: 1px solid #F1EEEB"><span style="color: #6E6E76">{{ l.time }}</span><span><b>{{ l.who }}</b> · {{ l.what }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<span style="font-size: 11px; color: #6E6E76">Guardrails: base world, 5,000 held-out borrowers (report/benchmark) · gender gap: Home Credit, 265,988 real loans (report/fairness) · cases: the organisers’ five sample borrowers, run through run.py</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 0, lang: 'en', filter: 'All', ovAmt: '', ovWhy: '', log: [] }; }
+  renderVals() {
+    const D = [{"id": "S03-001", "req": "₹15,000", "ten": 6, "offer": "₹6,000", "tenure": 3, "emi": "₹2,120", "code": "PARTIAL_HISTORY", "label": "Smaller offer · history", "ladder": "₹10,000", "profile": "25–34 · Tier 3 · 9 months on app", "income": "₹22,000", "hist": [{"amt": "₹5,000", "mo": "3 months", "status": "closed", "late": "on time", "lt": 0}], "steps": [{"n": "1", "name": "Hard rules", "val": "Passed", "note": "No write-off; no running loan", "bind": false}, {"n": "2", "name": "Capacity", "val": "₹10,000", "note": "₹5,000 × 2.0", "bind": true}, {"n": "3", "name": "Income cap", "val": "₹59,589", "note": "Instalments within 50% of ₹22,000 a month, over 6 months: does not bind", "bind": false}, {"n": "4", "name": "Risk model", "val": "Off", "note": "Calibrated, switched off: it added no profit", "bind": false}, {"n": "5", "name": "Safety haircut", "val": "₹6,000", "note": "× 60% (one repaid loan)", "bind": false}, {"n": "6", "name": "Offer", "val": "₹6,000", "note": "Safe amount, rounded down to ₹500; request ₹15,000", "bind": false}, {"n": "7", "name": "Tenure", "val": "3 months", "note": "Clean file: shortest tenure within the ₹2,770 a month planned", "bind": false}], "en": "We can offer Rs 6,000 over 3 months (about Rs 2,120 a month), less than the Rs 15,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.", "hi": "हम आपको 3 महीने के लिए ₹6,000 दे सकते हैं (हर महीने लगभग ₹2,120), जो आपके माँगे ₹15,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।", "nums": {"req": 15000, "cap": 10000, "inc": 59589, "hc": 6000, "off": 6000, "lad": 10000}}, {"id": "S03-002", "req": "₹10,000", "ten": 4, "offer": "₹1,500", "tenure": 3, "emi": "₹530", "code": "PARTIAL_LATE", "label": "Smaller offer · lateness", "ladder": "₹6,000", "profile": "18–24 · Tier 4 · 5 months on app", "income": "₹12,000", "hist": [{"amt": "₹3,000", "mo": "2 months", "status": "closed", "late": "18 days late", "lt": 18}], "steps": [{"n": "1", "name": "Hard rules", "val": "Passed", "note": "No write-off; no running loan", "bind": false}, {"n": "2", "name": "Capacity", "val": "₹3,000", "note": "₹3,000 × 2.0 × 0.50 (18 days late)", "bind": true}, {"n": "3", "name": "Income cap", "val": "₹22,303", "note": "Instalments within 50% of ₹12,000 a month, over 4 months: does not bind", "bind": false}, {"n": "4", "name": "Risk model", "val": "Off", "note": "Calibrated, switched off: it added no profit", "bind": false}, {"n": "5", "name": "Safety haircut", "val": "₹1,800", "note": "× 60% (one repaid loan)", "bind": false}, {"n": "6", "name": "Offer", "val": "₹1,500", "note": "Safe amount, rounded down to ₹500; request ₹10,000", "bind": false}, {"n": "7", "name": "Tenure", "val": "3 months", "note": "Keeps the 4 months asked", "bind": false}], "en": "We can offer Rs 1,500 over 3 months (about Rs 530 a month), less than the Rs 10,000 you asked for. A recent repayment of yours came in 18 days late. Paying every instalment by its due date can help you qualify for more next time.", "hi": "हम आपको 3 महीने के लिए ₹1,500 दे सकते हैं (हर महीने लगभग ₹530), जो आपके माँगे ₹10,000 से कम है। आपकी हाल की एक किस्त 18 दिन देर से भरी गई थी। हर किस्त तय तारीख तक भरने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।", "nums": {"req": 10000, "cap": 3000, "inc": 22303, "hc": 1800, "off": 1500, "lad": 6000}}, {"id": "S03-003", "req": "₹25,000", "ten": 9, "offer": "₹15,500", "tenure": 9, "emi": "₹1,990", "code": "PARTIAL_HISTORY", "label": "Smaller offer · history", "ladder": "₹25,000", "profile": "35–44 · Tier 2 · 20 months on app", "income": "₹38,000", "hist": [{"amt": "₹8,000", "mo": "3 months", "status": "closed", "late": "on time", "lt": 0}, {"amt": "₹15,000", "mo": "6 months", "status": "closed", "late": "2 days late", "lt": 2}], "steps": [{"n": "1", "name": "Hard rules", "val": "Passed", "note": "No write-off; no running loan", "bind": false}, {"n": "2", "name": "Capacity", "val": "₹27,540", "note": "₹15,000 × 2.0 × 0.85 (2 days late) × 1.08 (2 repaid loans)", "bind": true}, {"n": "3", "name": "Income cap", "val": "₹1,47,936", "note": "Instalments within 50% of ₹38,000 a month, over 9 months: does not bind", "bind": false}, {"n": "4", "name": "Risk model", "val": "Off", "note": "Calibrated, switched off: it added no profit", "bind": false}, {"n": "5", "name": "Safety haircut", "val": "₹15,973", "note": "× 58% (2+ repaid loans)", "bind": false}, {"n": "6", "name": "Offer", "val": "₹15,500", "note": "Safe amount, rounded down to ₹500; request ₹25,000", "bind": false}, {"n": "7", "name": "Tenure", "val": "9 months", "note": "Keeps the 9 months asked", "bind": false}], "en": "We can offer Rs 15,500 over 9 months (about Rs 1,990 a month), less than the Rs 25,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.", "hi": "हम आपको 9 महीने के लिए ₹15,500 दे सकते हैं (हर महीने लगभग ₹1,990), जो आपके माँगे ₹25,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।", "nums": {"req": 25000, "cap": 27540, "inc": 147936, "hc": 15973, "off": 15500, "lad": 25000}}, {"id": "S03-004", "req": "₹20,000", "ten": 6, "offer": "₹3,500", "tenure": 6, "emi": "₹650", "code": "PARTIAL_ACTIVE", "label": "Smaller offer · running loan", "ladder": "₹12,000", "profile": "45–54 · Tier 3 · 14 months on app", "income": "₹18,000", "hist": [{"amt": "₹6,000", "mo": "3 months", "status": "closed", "late": "6 days late", "lt": 6}, {"amt": "₹10,000", "mo": "6 months", "status": "active", "late": "on time", "lt": 0}], "steps": [{"n": "1", "name": "Hard rules", "val": "Passed", "note": "No write-off; running loan paid on time", "bind": false}, {"n": "2", "name": "Capacity", "val": "₹6,120", "note": "₹6,000 × 2.0 × 0.85 (6 days late) × 0.6 (running loan)", "bind": true}, {"n": "3", "name": "Income cap", "val": "₹39,726", "note": "Instalments within 50% of ₹18,000 a month, over 6 months: does not bind", "bind": false}, {"n": "4", "name": "Risk model", "val": "Off", "note": "Calibrated, switched off: it added no profit", "bind": false}, {"n": "5", "name": "Safety haircut", "val": "₹3,672", "note": "× 60% (one repaid loan)", "bind": false}, {"n": "6", "name": "Offer", "val": "₹3,500", "note": "Safe amount, rounded down to ₹500; request ₹20,000", "bind": false}, {"n": "7", "name": "Tenure", "val": "6 months", "note": "Keeps the 6 months asked", "bind": false}], "en": "We can offer Rs 3,500 over 6 months (about Rs 650 a month), less than the Rs 20,000 you asked for. This is because you already have a loan running with us. Finishing your current loan on time can help you qualify for more next time.", "hi": "हम आपको 6 महीने के लिए ₹3,500 दे सकते हैं (हर महीने लगभग ₹650), जो आपके माँगे ₹20,000 से कम है। ऐसा इसलिए क्योंकि आपका एक लोन अभी चल रहा है। चल रहे लोन को समय पर पूरा करने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।", "nums": {"req": 20000, "cap": 6120, "inc": 39726, "hc": 3672, "off": 3500, "lad": 12000}}, {"id": "S03-005", "req": "₹12,000", "ten": 3, "offer": "₹12,000", "tenure": 3, "emi": "₹4,240", "code": "FULL", "label": "Full amount", "ladder": "₹12,000", "profile": "25–34 · Tier 1 · 7 months on app", "income": "₹30,000", "hist": [{"amt": "₹10,000", "mo": "3 months", "status": "closed", "late": "on time", "lt": 0}], "steps": [{"n": "1", "name": "Hard rules", "val": "Passed", "note": "No write-off; no running loan", "bind": false}, {"n": "2", "name": "Capacity", "val": "₹20,000", "note": "₹10,000 × 2.0", "bind": true}, {"n": "3", "name": "Income cap", "val": "₹42,429", "note": "Instalments within 50% of ₹30,000 a month, over 3 months: does not bind", "bind": false}, {"n": "4", "name": "Risk model", "val": "Off", "note": "Calibrated, switched off: it added no profit", "bind": false}, {"n": "5", "name": "Safety haircut", "val": "₹12,000", "note": "× 60% (one repaid loan)", "bind": false}, {"n": "6", "name": "Offer", "val": "₹12,000", "note": "Full request", "bind": false}, {"n": "7", "name": "Tenure", "val": "3 months", "note": "Keeps the 3 months asked", "bind": false}], "en": "You can borrow the full Rs 12,000 you asked for, over 3 months (about Rs 4,240 a month). Your repayment record so far supports this amount. Repaying this loan on time can help you qualify for a higher amount next time.", "hi": "आप माँगी गई पूरी राशि ₹12,000, 3 महीने के लिए ले सकते हैं (हर महीने लगभग ₹4,240)। आपके अब तक के भुगतान रिकॉर्ड के आधार पर यह राशि दी जा सकती है। इस लोन को भी समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।", "nums": {"req": 12000, "cap": 20000, "inc": 42429, "hc": 12000, "off": 12000, "lad": 12000}}];
+    const fmt = (x) => '₹' + Math.round(x).toLocaleString('en-IN');
+    const kind = (c) => c.code === 'FULL' ? 'Full' : (c.code.indexOf('DECLINE') === 0 ? 'Declined' : 'Smaller');
+    const flt = this.state.filter;
+    const visible = D.map((c, i) => ({ c, i })).filter((x) => flt === 'All' || kind(x.c) === flt);
+    const filters = ['All', 'Smaller', 'Full', 'Declined'].map((f) => {
+      const on = f === flt;
+      return { label: f, pressed: on ? 'true' : 'false', bg: on ? '#2E2E33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2E2E33', border: on ? '#2E2E33' : '#D9CFC7', pick: () => this.setState({ filter: f }) };
+    });
+    const pick = this.state.pick;
+    const cases = visible.map(({ c, i }) => ({
+      id: c.id, req: c.req, label: c.label, offer: c.offer, tenure: c.tenure, ladder: c.ladder,
+      pressed: i === pick ? 'true' : 'false', border: i === pick ? '#C2461F' : '#E8E2DD', bg: i === pick ? '#FDEDE5' : '#FFFFFF',
+      pick: () => this.setState({ pick: i, ovAmt: '', ovWhy: '' })
+    }));
+    const c = D[pick];
+    const N = c.nums;
+    const top = Math.max(N.req, N.cap, N.hc, N.off, N.lad) * 1.08;
+    const w = (v) => Math.max(2, Math.min(100, 100 * v / top)).toFixed(1) + '%';
+    const step = (name) => c.steps.find((x) => x.name === name);
+    const bars = [
+      { name: 'Request', v: N.req, note: c.ten + ' months asked', color: '#D9CFC7' },
+      { name: 'Hard rules', v: null, val: step('Hard rules').val, note: step('Hard rules').note, color: '#F4B49B' },
+      { name: 'Capacity', v: N.cap, note: step('Capacity').note, color: step('Capacity').bind ? '#C2461F' : '#F4B49B' },
+      { name: 'Income cap', v: N.inc, note: step('Income cap').note.replace(': does not bind', '; not binding'), color: '#F4B49B' },
+      { name: 'Risk model', v: null, val: 'Off', note: 'Calibrated, shipped switched off', color: '#F1EEEB' },
+      { name: 'Safety haircut', v: N.hc, note: step('Safety haircut').note, color: '#F4B49B' },
+      { name: 'Offer', v: N.off, note: step('Offer').note.replace('Safe amount, rounded down to ₹500; request', 'Rounded down to ₹500; capped at request'), color: '#9E3812' },
+      { name: 'Tenure', v: null, val: step('Tenure').val + ' · ' + c.emi + ' a month', note: step('Tenure').note, color: '#F1EEEB' }
+    ].map((b) => ({
+      name: b.name, note: b.note, color: b.color,
+      w: b.v == null ? '100%' : w(b.v), val: b.v == null ? b.val : (b.v > top ? fmt(b.v) + '  (beyond scale)' : fmt(b.v)),
+      textColor: ((b.color === '#C2461F' || b.color === '#9E3812') && b.v != null && 100 * b.v / top > 22) ? '#FFFFFF' : '#2E2E33'
+    }));
+    const histView = c.hist.map((h, k) => ({
+      n: k + 1, amt: h.amt, mo: h.mo, status: h.status === 'active' ? 'running' : h.status, late: h.late,
+      color: h.lt === 0 ? '#2E2E33' : (h.lt > 7 ? '#C2461F' : '#EC6540'), lateColor: h.lt > 7 ? '#9E3812' : '#4A4A50'
+    }));
+    const en = this.state.lang === 'en';
+    const amt = Number(this.state.ovAmt);
+    let ovMsg = 'Policy offer ' + c.offer + '. Overrides are logged with the analyst and reason.', ovMsgColor = '#4A4A50', ok = false;
+    if (this.state.ovAmt !== '') {
+      if (!(amt >= 0)) { ovMsg = 'Enter an amount in rupees.'; ovMsgColor = '#9E3812'; }
+      else if (amt > N.req) { ovMsg = 'Cannot exceed the ' + c.req + ' requested (RBI: no unasked increase).'; ovMsgColor = '#9E3812'; }
+      else if (!this.state.ovWhy) { ovMsg = 'Choose a reason to record this override.'; ovMsgColor = '#9E3812'; }
+      else { ok = true; ovMsg = amt > N.off ? 'Above the policy offer: a second analyst must approve.' : 'Below the policy offer: takes effect at once.'; }
+    }
+    const base = [
+      { time: '12:31', who: 'policy', what: 'S03-005 · full ' + D[4].offer + ' · ' + D[4].code },
+      { time: '12:31', who: 'policy', what: 'S03-004 · ' + D[3].offer + ' of ' + D[3].req + ' · ' + D[3].code },
+      { time: '12:30', who: 'policy', what: 'S03-002 · ' + D[1].offer + ' of ' + D[1].req + ' · ' + D[1].code }
+    ];
+    return {
+      filters, cases, shown: String(visible.length), empty: visible.length === 0,
+      s: { id: c.id, req: c.req, ten: c.ten, profile: c.profile, income: c.income, offer: c.offer, tenure: c.tenure, code: c.code, ladder: c.ladder, histView, bars },
+      reason: en ? c.en : c.hi,
+      isEn: en ? 'true' : 'false', isHi: en ? 'false' : 'true',
+      enBg: en ? '#2E2E33' : 'transparent', enFg: en ? '#FFFFFF' : '#2E2E33',
+      hiBg: en ? 'transparent' : '#2E2E33', hiFg: en ? '#2E2E33' : '#FFFFFF',
+      setEn: () => this.setState({ lang: 'en' }), setHi: () => this.setState({ lang: 'hi' }),
+      ovAmt: this.state.ovAmt, ovWhy: this.state.ovWhy, ovMsg, ovMsgColor, ovLocked: !ok,
+      ovBg: ok ? '#C2461F' : '#E8E2DD', ovFg: ok ? '#FFFFFF' : '#6E6E76',
+      setOvAmt: (ev) => this.setState({ ovAmt: ev.target.value }),
+      setOvWhy: (ev) => this.setState({ ovWhy: ev.target.value }),
+      submit: () => { if (!ok) return; this.setState({ log: [{ time: '12:42', who: 'analyst 07', what: c.id + ' · ' + c.offer + ' → ' + fmt(amt) + ' · ' + this.state.ovWhy + (amt > N.off ? ' · awaiting 2nd approval' : '') }, ...this.state.log], ovAmt: '', ovWhy: '' }); },
+      log: [...this.state.log, ...base]
+    };
+  }
+}
+</script>
+</body>
+</html>

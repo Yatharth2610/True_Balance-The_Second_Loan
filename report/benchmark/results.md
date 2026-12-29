@@ -37,6 +37,18 @@ Scores are the kit formula (0 = ladder, 100 = perfect knowledge). Weighted = 36/
 | layered (submitted) | 4834 | 84 (ladder 1624) | 1173 of 2893 | 137.3 (ladder 323.8) | 121 | 1009 |
 | decline_all | 0 | 0 (ladder 1624) | 0 of 2893 | 0.0 (ladder 323.8) | 0 | 2061 |
 
+## Static risk-based pricing (base world, held-out borrowers)
+
+Fixed monthly rates per tier, set in advance. Break-even rate = cost of funds 1% + operating cost 0.5% + 2 x loss / (tenure + 1).
+The kit's checker pays a flat 5% margin, so price does not enter the score.
+
+| Tier | Who | Share | Rate charged (per month) | Loss, % of principal | Break-even rate (per month) |
+| --- | --- | --- | --- | --- | --- |
+| A | 2+ repaid loans, never late | 18% | 2.0% | 11.3% | 3.8% |
+| B | one repaid loan, or up to 7 days late | 52% | 2.5% | 12.6% | 4.5% |
+| C | 8-30 days late | 13% | 3.5% | 7.2% | 3.4% |
+| D | write-off, running loan or 31+ days late: decline | 17% | declined | - | - |
+
 ## Churn: creditworthy borrowers who leave without a loan (base world)
 
 | Policy | Declined | Offered less than they accept (walk away) | Churn, share of creditworthy |

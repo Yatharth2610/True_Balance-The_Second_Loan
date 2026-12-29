@@ -149,10 +149,10 @@ def main():
     pred = [100 * E['methods'][n]['declined_applicants']['mean_predicted'] for n in names]
     actual = 100 * E['bad_rate_declined_true']
     fig, ax = plt.subplots(figsize=(8, 3.8), dpi=150)
-    ax.barh(range(len(names)), pred, color=['#c97b4a'] + ['#1d6f5a'] * (len(names) - 1), height=0.6)
+    ax.barh(range(len(names)), pred, color=['#55555C'] + ['#D9542B'] * (len(names) - 1), height=0.6)
     ax.set_ylim(len(names) - 0.5, -0.9)
-    ax.axvline(actual, color='#26215C', ls='--', lw=1.2)
-    ax.text(actual + 0.3, -0.62, 'actual bad rate %.1f%%' % actual, fontsize=8, color='#26215C')
+    ax.axvline(actual, color='#2E2E33', ls='--', lw=1.2)
+    ax.text(actual + 0.3, -0.62, 'actual bad rate %.1f%%' % actual, fontsize=8, color='#2E2E33')
     for i, v in enumerate(pred):
         ax.text(v + 0.35 if (v > actual or actual - v > 3) else actual + 0.4, i, '%.1f%%' % v, va='center', fontsize=8)
     ax.set_yticks(range(len(names)), names, fontsize=8.5)

@@ -64,9 +64,9 @@
    },
    "our_adversarial_suite": {
     "score": 0.0,
-    "loss_rate": 0.0,
-    "good_served": 0.92,
-    "profit_team": 192650.0
+    "loss_rate": 0.0028,
+    "good_served": 0.918,
+    "profit_team": 169800.0
    }
   },
   "impact_base": {
@@ -164,8 +164,8 @@
    "our_adversarial_suite": {
     "score": 0.0,
     "loss_rate": 0.0,
-    "good_served": 0.53,
-    "profit_team": 115775.0
+    "good_served": 0.449,
+    "profit_team": 91125.0
    }
   },
   "impact_base": {
@@ -263,8 +263,8 @@
    "our_adversarial_suite": {
     "score": 0.0,
     "loss_rate": 0.0,
-    "good_served": 0.51,
-    "profit_team": 106850.0
+    "good_served": 0.429,
+    "profit_team": 84125.0
    }
   },
   "impact_base": {
@@ -362,8 +362,8 @@
    "our_adversarial_suite": {
     "score": 0.0,
     "loss_rate": 0.0,
-    "good_served": 0.08,
-    "profit_team": 12250.0
+    "good_served": 0.092,
+    "profit_team": 14450.0
    }
   },
   "impact_base": {
@@ -461,8 +461,8 @@
    "our_adversarial_suite": {
     "score": 0.0,
     "loss_rate": 0.0,
-    "good_served": 0.08,
-    "profit_team": 12250.0
+    "good_served": 0.092,
+    "profit_team": 14450.0
    }
   },
   "impact_base": {
@@ -560,8 +560,8 @@
    "our_adversarial_suite": {
     "score": 0.0,
     "loss_rate": 0.0,
-    "good_served": 0.43,
-    "profit_team": 87425.0
+    "good_served": 0.378,
+    "profit_team": 72975.0
    }
   },
   "impact_base": {

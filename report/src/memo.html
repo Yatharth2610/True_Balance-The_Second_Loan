@@ -5,52 +5,87 @@
 <title>PS-03 The Second Loan: memo</title>
 <link rel="stylesheet" href="style.css">
 <style>
-@page { size: A4; margin: 16mm 17mm 16mm 17mm; }
-body { font-size: 9.6pt; line-height: 1.45; }
-h1 { font-size: 19pt; font-weight: 700; margin: 0 0 2mm; letter-spacing: -0.2px; }
-.sub { color: var(--muted); font-size: 9.5pt; margin-bottom: 5mm; }
-h2 { font-size: 12.5pt; font-weight: 700; margin: 6mm 0 2mm; padding-top: 1mm; border-top: 1.5px solid var(--ink); break-after: avoid; }
-h3 { font-size: 10.2pt; font-weight: 600; margin: 4mm 0 1.5mm; break-after: avoid; }
-p { margin: 0 0 2.2mm; }
-ul { margin: 0 0 2.2mm; padding-left: 5mm; } li { margin-bottom: 0.8mm; }
-table { font-size: 8.6pt; margin: 1.5mm 0 3mm; break-inside: avoid; }
-th { font-weight: 600; border-bottom: 1.2px solid var(--ink); padding: 1.2mm 1.5mm; background: var(--bg-soft); }
-td { border-bottom: 0.6px solid var(--line); padding: 1.1mm 1.5mm; }
-.box { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 3mm 4mm; margin: 2mm 0 3mm; border-radius: 0; }
+:root { --navy:#2E2E33; --brand:#EC6540; --blue:#C2461F; --blue-dk:#9E3812; --blue-soft:#FDEDE5; --amber:#3D3D44; --amber-soft:#F1EEEB; --ink:#2E2E33; --body:#45454B; --muted:#6E6E76; --line:#E8E2DD; --bg-soft:#FAF8F6; --accent:#C2461F; --accent-soft:#FDEDE5; --warn:#3D3D44; --warn-soft:#F1EEEB; }
+@page { size: A4; margin: 21mm 17mm 18mm 17mm;
+  @top-left { content: "PS-03 · The Second Loan · Submission memo"; font-family: 'Noto Sans', sans-serif; font-size: 7.6pt; color: #6E6E76; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "Yatharth Kabra · IIT Guwahati"; font-family: 'Noto Sans', sans-serif; font-size: 7.6pt; color: #6E6E76; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "Build for Billions AI Hackathon · True Balance × IIT Guwahati CCD"; font-family: 'Noto Sans', sans-serif; font-size: 7.6pt; color: #6E6E76; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: 'Noto Sans', sans-serif; font-size: 7.6pt; color: #C2461F; font-weight: 600; vertical-align: top; padding-top: 3mm; } }
+@page :first { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+body { font-size: 9.5pt; line-height: 1.5; color: var(--body); }
+b, strong { color: var(--ink); }
+h2 { font-size: 12pt; font-weight: 700; color: #FFFDFB; background: var(--blue); margin: 6.5mm 0 2.8mm; padding: 1.8mm 3.6mm; border-radius: 1.4mm; break-after: avoid; letter-spacing: 0.1px; }
+h3 { font-size: 10.4pt; font-weight: 700; color: var(--blue-dk); margin: 4mm 0 1.6mm; break-after: avoid; }
+p { margin: 0 0 2.3mm; }
+ul { margin: 0 0 2.3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+li::marker { color: var(--blue); }
+table { font-size: 8.6pt; margin: 1.5mm 0 3.2mm; break-inside: avoid; }
+th { font-weight: 700; color: var(--ink); background: var(--blue-soft); border-bottom: 1.4px solid var(--blue); padding: 1.4mm 1.8mm; }
+td { border-bottom: 0.6px solid var(--line); padding: 1.2mm 1.8mm; }
+tr:nth-child(even) td { background: #FDFAF8; }
+.strong-row td { font-weight: 700; background: var(--blue-soft) !important; color: var(--ink); }
+.box { background: var(--blue-soft); border-left: 3.2px solid var(--blue); padding: 3mm 4mm; margin: 2.2mm 0 3.2mm; border-radius: 0 1.6mm 1.6mm 0; break-inside: avoid; }
 .box p:last-child { margin: 0; }
-.warn { background: var(--warn-soft); border-left-color: var(--warn); }
-figure { margin: 2mm 0 3mm; break-inside: avoid; }
-figure img { width: 100%; display: block; }
-figcaption { font-size: 8.3pt; color: var(--muted); margin-top: 1mm; }
+.warn { background: var(--amber-soft); border-left-color: var(--amber); }
+figure { margin: 2mm 0 3mm; break-inside: avoid; border: 0.6px solid var(--line); border-radius: 1.6mm; padding: 2.5mm; background: #FFFFFF; }
+figure img { width: 100%; display: block; margin: 0 auto; }
+figcaption { font-size: 8.2pt; color: var(--muted); margin-top: 1.5mm; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-.reason { font-size: 8.8pt; background: var(--bg-soft); padding: 2.5mm 3.5mm; margin: 1.5mm 0; }
-.reason .hi { font-size: 9.4pt; line-height: 1.6; }
-.k { font-size: 8.2pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
-.kpi { border: 0.8px solid var(--line); padding: 2.5mm 3mm; }
-.kpi b { display: block; font-size: 15pt; font-weight: 700; color: var(--accent); line-height: 1.15; }
-.kpi span { font-size: 8.2pt; color: var(--muted); }
-.page-break { break-before: page; }
-code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
+.reason { font-size: 8.8pt; background: var(--bg-soft); border: 0.6px solid var(--line); border-radius: 1.6mm; padding: 2.6mm 3.6mm; margin: 1.5mm 0; }
+.reason .hi { font-size: 9.4pt; line-height: 1.65; }
+.k { font-size: 7.8pt; color: var(--blue); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 0.8mm; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; margin: 3mm 0 4mm; }
+.kpi { background: #FFFFFF; border: 0.6px solid var(--line); border-left: 3.2px solid var(--blue); border-radius: 0 1.6mm 1.6mm 0; padding: 2.8mm 3.2mm; }
+.kpi b { display: block; font-size: 17pt; font-weight: 700; color: var(--blue); line-height: 1.1; margin-bottom: 1mm; }
+.kpi span { font-size: 8pt; color: var(--muted); line-height: 1.35; display: block; }
+code { font-size: 8.3pt; background: var(--bg-soft); padding: 0 1mm; border-radius: 0.8mm; color: var(--ink); }
+/* cover */
+.cover { break-after: page; }
+.cover .band { background: #FFFDFB; color: var(--ink); padding: 3mm 4mm 6mm 12mm; position: relative; border-bottom: 1.6mm solid var(--brand); }
+.cover .band::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5mm; background: var(--brand); }
+.cover .logo { width: 26mm; height: 26mm; display: block; margin-bottom: 6mm; }
+.cover .eyebrow { font-size: 8.6pt; font-weight: 600; color: var(--blue); letter-spacing: 0.8px; text-transform: uppercase; }
+.cover h1 { font-size: 34pt; font-weight: 700; color: var(--ink); margin: 3mm 0 2mm; letter-spacing: -0.6px; line-height: 1.02; }
+.cover .lede { font-size: 13pt; color: var(--body); line-height: 1.4; max-width: 150mm; }
+.cover .meta { display: flex; gap: 8mm; margin-top: 5mm; font-size: 9pt; color: var(--muted); }
+.cover .meta b { color: var(--ink); display: block; font-size: 9.6pt; }
+.cover .inner { padding: 7mm 0 0; }
+.cover .exec { background: var(--blue-soft); border-left: 3.2px solid var(--blue); border-radius: 0 1.6mm 1.6mm 0; padding: 4mm 5mm; }
+.cover .exec p { margin: 0 0 2mm; font-size: 9.6pt; } .cover .exec p:last-child { margin: 0; }
+.cover .exec .k { margin-bottom: 1.5mm; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 8mm; margin-top: 2mm; }
+.toc div { display: flex; gap: 2.5mm; font-size: 9pt; color: var(--ink); border-bottom: 0.6px solid var(--line); padding: 0.9mm 0; }
+.toc span { color: var(--blue); font-weight: 700; width: 6mm; }
+.cover .foot { margin-top: 6mm; padding: 3mm 0 0; font-size: 7.8pt; color: var(--muted); border-top: 0.6px solid var(--line); }
 </style>
 </head>
 <body>
 
-<h1>The Second Loan: a layered offer policy</h1>
-<div class="sub">Build for Billions AI Hackathon · PS-03 · Raghav Kapoor, IIT Guwahati (solo entry) · December 2026</div>
-
-<div class="box">
+<section class="cover">
+<div class="band">
+<div style="width:22mm; height:22mm; overflow:hidden; margin-bottom:4mm;"><img src="true-balance-logo.png" alt="True Balance logo" style="width:22mm; height:22mm; display:block;"></div>
+<p class="eyebrow">Build for Billions AI Hackathon · True Balance × IIT Guwahati CCD · Problem statement PS-03</p>
+<h1>The Second Loan</h1>
+<p class="lede">A layered offer policy for returning borrowers: how much to lend, for how long, and how to explain it in Hindi and English.</p>
+<div class="meta"><div><b>Yatharth Kabra</b>Solo entry</div><div><b>IIT Guwahati</b>Build for Billions 2026</div><div><b>Submission memo</b>December 2026</div></div>
+</div>
+<div class="inner">
+<div class="exec"><p class="k">Executive summary</p>
 <p><b>The decision.</b> Offer repeat borrowers up to about twice their largest repaid loan, shrink that for recent lateness, cap it at what their income can service under RBI's 50% rule, then lend only 58–60% of it. Decline only after a write-off or a late running loan. Never offer more than was asked. Explain every decision in three plain sentences in English and Hindi.</p>
 <p><b>Why.</b> Under the scoring payoff a default costs ten times what a good loan earns, so the best offer sits at the very bottom of a borrower's likely capacity. Most of the available score comes from not repeating the ladder's losses.</p>
 </div>
-
+<h3 style="margin-top:5mm;">Results at a glance</h3>
 <div class="kpis">
-<div class="kpi"><b>80.4</b><span>weighted score; ladder 0, static tiers 69.7, best bandit 79.1</span></div>
+<div class="kpi"><b>80.4</b><span>weighted score; first in all 8 seed reruns (80.6 ± 0.3; best bandit 79.3)</span></div>
 <div class="kpi"><b>3.5%</b><span>base-world loss as share of money lent (cap 4%; ladder 26.4%)</span></div>
 <div class="kpi"><b>95%</b><span>fewer borrowers given a loan they cannot repay (84 vs 1,624 of 5,000)</span></div>
 <div class="kpi"><b>85.1 / 85.4</b><span>base-world score vs the ceiling for a policy that knows the world's exact rules</span></div>
 </div>
+<h3 style="margin-top:3mm;">Contents</h3>
+<div class="toc"><div><span>1</span>The problem and what the score rewards</div><div><span>2</span>Data and the worlds we tested in</div><div><span>3</span>The policy</div><div><span>4</span>The risk model, and why it ships switched off</div><div><span>5</span>Benchmark: three required policies and ours</div><div><span>6</span>Fairness audit</div><div><span>7</span>Selection bias: what we cannot see</div><div><span>8</span>Our test cases</div><div><span>9</span>Stress test: how much score is left</div><div><span>10</span>Assumptions, limits and honest failures</div></div>
 
+</div>
+</section>
 <h2>1. The problem and what the score rewards</h2>
 <p>For each borrower the policy outputs an offer. The checker pays +5% of the offer if the borrower accepts and repays, −50% if they accept and cannot repay, and 0 if the offer is declined or below what they would accept. A team's score is how far it moves from the ladder (0) toward perfect knowledge (100), clamped to 0–100, per case file.</p>
 <ul>
@@ -76,18 +111,19 @@ code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
 <tr><td>2. Capacity estimate</td><td>Largest repaid × 2.0 × lateness factor (1.0, 0.85, 0.65, 0.50, 0.35 for 0, 1–7, 8–15, 16–30, 31+ days) × (1 + 8% per extra repaid loan); × 0.6 for an on-time running loan; capped at 50% of declared income minus running instalments, over the tenure at 3% a month</td><td>Repayment record sizes the loan; RBI caps repayments at 50% of income for households up to ₹3 lakh a year</td></tr>
 <tr><td>3. Risk model</td><td>Calibrated Home Credit model, shipped in <code>models/</code>, switched off</td><td>Added no profit in simulation (section 4)</td></tr>
 <tr><td>4. Safety haircut</td><td>Lend 58% of the estimate (60% with one repaid loan). The effective multiple still rises with each repaid loan: 1.20×, 1.25×, 1.35× the largest loan for 1, 2, 3 loans</td><td>Chosen by expected profit across all worlds under the 4% loss cap</td></tr>
-<tr><td>5. Decision</td><td>Offer the full request when the safe amount covers it, otherwise the safe amount rounded down to ₹500; decline zero declared income and offers under ₹1,000; tenure as requested, shortened so instalments are at least ₹500</td><td>RBI forbids automatic limit increases without a request; upsizing added nothing in simulation</td></tr>
+<tr><td>5. Decision</td><td>Offer the full request when the safe amount covers it, otherwise the safe amount rounded down to ₹500; decline zero declared income and offers under ₹1,000; tenure: for clean files, the shortest tenure that keeps the instalment within what the borrower planned to pay and within the safety margin of the 50% rule; files with lateness or a running loan keep the tenure asked</td><td>RBI forbids automatic limit increases without a request; upsizing added nothing in simulation</td></tr>
 <tr><td>6. Reasons</td><td>Ten reason codes, chosen by the step that decided; three sentences each in English and Hindi</td><td>Brief's read-aloud test; RBI's vernacular and no-coercion rules</td></tr>
 </table>
 <div class="cols">
-<div class="reason"><div class="k">Sample S03-001, English</div>We can offer Rs 6,000 over 6 months, which is less than the Rs 15,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.</div>
-<div class="reason"><div class="k">Same decision, Hindi</div><span class="hi">हम आपको 6 महीने के लिए ₹6,000 दे सकते हैं, जो आपके माँगे ₹15,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।</span></div>
+<div class="reason"><div class="k">Sample S03-001, English</div>We can offer Rs 6,000 over 3 months (about Rs 2,120 a month), less than the Rs 15,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.</div>
+<div class="reason"><div class="k">Same decision, Hindi</div><span class="hi">हम आपको 3 महीने के लिए ₹6,000 दे सकते हैं (हर महीने लगभग ₹2,120), जो आपके माँगे ₹15,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।</span></div>
 </div>
+<p><b>Tenure.</b> The checker never scores tenure, but the brief asks for it, so the rule serves the borrower. Clean files offered less than they asked repay faster at the monthly budget they planned. That covers 41% of offers: a median 2 months shorter, saving a median ₹281 in interest (a third of the interest at the requested tenure). It also brings them back sooner for the next, larger loan. Files with lateness or a running loan keep the tenure they asked for, so their instalments stay low. Instalments stay at a median 11% of declared income and never exceed 30%. No offer amount changes; the instalment is shown in every offer (at an assumed 3% a month, which a lender replaces with its own rate).</p>
 <p>Every template is checked automatically: exactly three sentences, no threatening or promissory words ("guaranteed", "will get", "legal action"), sentences under 22 words, and the offer amount stated. <code>run.py</code> reads only its input file, decides each borrower from its own fields, survives 1,500 fuzzed malformed cases, a byte-order mark and a missing output folder, handles 100,000 cases in about 2 seconds, and gives identical output on every run. A separate audit runs it on 18,105 borrowers and checks every row: columns, offer never above the request, tenure 1–60, three sentences in each language, and a concrete next step.</p>
 
 <h2>4. The risk model, and why it ships switched off</h2>
 <p>A LightGBM model with monotone constraints (more lateness or a bigger request relative to past loans can never lower risk) on 10 scale-free features that exist both in Home Credit and in our input. Trained on loans decided more than three years before application, isotonic calibration on the 3–2-year window, tested on the last two years (146,934 loans, 728 defaults).</p>
-<figure><img src="../model/reliability.png" style="width:84%"><figcaption>Figure 1. Reliability on the test years and default rate by relative-risk quintile. Calibrating on the most recent window cuts calibration error from 1.35 to 0.39 points.</figcaption></figure>
+<figure><img src="../model/reliability.png" style="width:80%"><figcaption>Figure 1. Reliability on the test years and default rate by relative-risk quintile. Calibrating on the most recent window cuts calibration error from 1.35 to 0.39 points.</figcaption></figure>
 <table>
 <tr><th>Metric</th><th class="num">Value</th><th>Reading</th></tr>
 <tr><td>AUC</td><td class="num">0.655</td><td>Modest ranking; riskiest fifth defaults at 4.5× the safest (1.03% vs 0.23%)</td></tr>
@@ -101,14 +137,14 @@ code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
 <table>
 <tr><th>Policy</th><th class="num">Weighted</th><th class="num">Organiser-like</th><th class="num">Other worlds</th><th class="num">Worst world</th><th class="num">Base loss</th><th class="num">Creditworthy served</th></tr>
 <tr><td>Ladder (baseline)</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">26.4%</td><td class="num">71%</td></tr>
-<tr><td>Static risk tiers (lateness rules)</td><td class="num">69.7</td><td class="num">68.1</td><td class="num">72.0</td><td class="num">55.7</td><td class="num">11.8%</td><td class="num">45%</td></tr>
+<tr><td>Static risk tiers: pricing and sizing</td><td class="num">69.7</td><td class="num">68.1</td><td class="num">72.0</td><td class="num">55.7</td><td class="num">11.8%</td><td class="num">45%</td></tr>
 <tr><td>Static tiers by risk-model PD</td><td class="num">60.3</td><td class="num">55.6</td><td class="num">67.3</td><td class="num">54.8</td><td class="num">14.1%</td><td class="num">51%</td></tr>
 <tr><td>Contextual bandit, Thompson sampling</td><td class="num">78.9</td><td class="num">77.1</td><td class="num">81.7</td><td class="num">63.7</td><td class="num">4.0%</td><td class="num">27%</td></tr>
 <tr><td>Contextual bandit, greedy</td><td class="num">79.1</td><td class="num">77.2</td><td class="num">81.9</td><td class="num">63.5</td><td class="num">3.3%</td><td class="num">24%</td></tr>
 <tr class="strong-row"><td>Layered (submitted)</td><td class="num">80.4</td><td class="num">79.8</td><td class="num">81.4</td><td class="num">65.6</td><td class="num">3.5%</td><td class="num">40%</td></tr>
 <tr><td>Decline everyone</td><td class="num">78.7</td><td class="num">76.5</td><td class="num">82.1</td><td class="num">62.5</td><td class="num">0%</td><td class="num">0%</td></tr>
 </table>
-<p>5,000 held-out borrowers per world. Weighted = 36/60 organiser-like + 24/60 the mean of the other eight. The bandit sees 45 contexts and 7 offer sizes and learns only from the outcome of the offer it made, across 60,000 borrowers drawn from all worlds. It converges on caution and finishes near "decline everyone"; greedy beat Thompson sampling, as the credit literature reports. Sizing by the Home Credit model's predicted default (PD) does worse than simple lateness tiers: the model ranks real borrowers but does not transfer to capacity.</p>
+<p>5,000 held-out borrowers per world. Weighted = 36/60 organiser-like + 24/60 the mean of the other eight. The bandit sees 45 contexts and 7 offer sizes and learns only from the outcome of the offer it made, across 60,000 borrowers drawn from all worlds. It converges on caution and finishes near "decline everyone"; greedy beat Thompson sampling, as the credit literature reports. Sizing by the Home Credit model's predicted default (PD) does worse than simple lateness tiers: the model ranks real borrowers but does not transfer to capacity. <b>Robust to reruns.</b> Eight reruns, each with new worlds and freshly trained bandits, put the policy first every time: 80.6 ± 0.3 against 79.3 for the greedy bandit and 78.9 for declining everyone; the gap to the greedy bandit is +1.3 (SD 0.4) (<code>report/benchmark/seeds.md</code>). On the organisers’ five sample cases alone, PD tiers score 72.1 against our 70.4, a difference of one case (₹175), too few to choose on. <b>Pricing cannot replace sizing.</b> In our simulated base world the static tiers charge 2.0%, 2.5% and 3.5% a month, but their losses would need 3.8%, 4.5% and 3.4% to break even. The late-payer tier needs the least, because its smaller size already contains the loss (<code>report/benchmark/results.md</code>). Our policy sets risk through the amount, not the price.</p>
 <div class="cols">
 <figure><img src="../benchmark/learning_curve.png"><figcaption>Figure 2. Average payoff while learning; the ladder averages −20% of the largest repaid loan per borrower.</figcaption></figure>
 <div>
@@ -131,13 +167,23 @@ code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
 <tr><td>Borrowers given a loan they cannot repay</td><td class="num">1,624</td><td class="num">84</td></tr>
 <tr><td>Creditworthy borrowers served</td><td class="num">2,061 of 2,893</td><td class="num">1,173 of 2,893</td></tr>
 <tr><td>Credit to creditworthy borrowers</td><td class="num">₹324 lakh</td><td class="num">₹137 lakh</td></tr>
+<tr><td>Profit at the kit’s payoff (decline everyone: ₹0)</td><td class="num">−₹165.3 lakh</td><td class="num">+₹1.77 lakh</td></tr>
 </table>
-<p>The policy spares about 1.5 borrowers from over-borrowing for every creditworthy borrower it turns away. That cost is real: it serves 40% of creditworthy borrowers against the ladder's 71%, mostly by offering a safe amount below what they would accept.</p>
+<p>The policy spares about 1.5 borrowers from over-borrowing for every creditworthy borrower it turns away. That cost is real: it serves 40% of creditworthy borrowers against the ladder's 71%, mostly by offering a safe amount below what they would accept. Is that churn worth it? We earn ₹1.67 crore more than the ladder and lose 1,418 more creditworthy borrowers, so the ladder wins only if each lost borrower was worth about ₹11,800 in future margin: roughly 15 more good loans at the ladder’s average margin of ₹786.</p>
 <p><b>Churn.</b> In the simulator a creditworthy borrower churns when declined or offered less than they accept. Under our policy 58% of creditworthy borrowers churn (6 declined, 1,685 walk away), against 9% under the ladder: the price of the 10-to-1 payoff. <b>The 4% loss cap, out of sample:</b> met in five of nine worlds (base 3.5%, organiser-like 1.7%, lenient 1.8%, both acceptance worlds 3.6%), missed with inflated incomes (4.7%), big requests (6.4%), noisy (7.9%) and harsh (19.1%). A haircut of 0.48 still misses big requests on a second seed and costs about one organiser-like point, so we report the miss rather than chase it.</p>
+<p><b>The haircut is a dial.</b> The 58% comes from the kit’s margin-to-loss ratio of 0.10. Holding every other layer fixed, the profit-maximising haircut on the base and organiser-like worlds moves with that ratio (<code>tools/payoff_dial.py</code>):</p>
+<table>
+<tr><th>Margin : loss</th><th class="num">Break-even confidence</th><th class="num">Best haircut</th><th class="num">Base loss</th><th class="num">Creditworthy served</th></tr>
+<tr><td>0.05</td><td class="num">95%</td><td class="num">0.48</td><td class="num">1.6%</td><td class="num">27%</td></tr>
+<tr class="strong-row"><td>0.10 (kit; our 3-month loan)</td><td class="num">91%</td><td class="num">0.56</td><td class="num">2.6%</td><td class="num">37%</td></tr>
+<tr><td>0.15 (our 6-month loan)</td><td class="num">87%</td><td class="num">0.66</td><td class="num">5.9%</td><td class="num">50%</td></tr>
+<tr><td>0.30</td><td class="num">77%</td><td class="num">0.78</td><td class="num">10.0%</td><td class="num">62%</td></tr>
+</table>
+<p>At an illustrative 3% a month and a 2% fee, a 3-month ₹6,000 loan nets about 5% after funding and running costs (1.5% a month on the balance): ratio 0.10, the kit’s. A 6-month loan nets 7.4% (0.15). True Balance would set the dial from its own margins and recoveries, trading served borrowers against the 4% loss cap.</p>
 
 <h2>6. Fairness audit</h2>
 <p>The policy never sees gender, region or city tier. The audit asks whether income or history act as proxies, measuring the gap in offer as a share of the request with robust 95% confidence intervals.</p>
-<figure><img src="../fairness/fairness_gaps.png" style="width:76%"><figcaption>Figure 3. Raw and risk-controlled gaps. Synthetic: true capacity known. Home Credit: actual default plus model risk; rescaled to True Balance loan sizes (0.69× monthly income instead of 6.2×).</figcaption></figure>
+<figure><img src="../fairness/fairness_gaps.png" style="width:74%"><figcaption>Figure 3. Raw and risk-controlled gaps. Synthetic: true capacity known. Home Credit: actual default plus model risk; rescaled to True Balance loan sizes (0.69× monthly income instead of 6.2×).</figcaption></figure>
 <table>
 <tr><th>Feature (Home Credit)</th><th class="num">Women: next-loan default</th><th class="num">Men</th><th>Fair signal?</th></tr>
 <tr><td>Recent lateness 0 / 1–7 / 8–15 / 16–30 / 31+ days</td><td class="num">0.82 / 1.14 / 2.24 / 2.97 / 3.53%</td><td class="num">0.88 / 1.13 / 2.34 / 3.11 / 4.13%</td><td>Yes: equally predictive</td></tr>
@@ -173,7 +219,7 @@ code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
 <p>On Lending Club's real rejects (median score 637 against 690), estimated bad rates run from 38% to 65% depending on the method's assumption. <b>What we do about it:</b> retrain with reweighting, never trust parceling factors without outcome data, and in production give a small, capped exploration budget to borderline declines (for example 2% of them, at ₹1,000–2,000, where the loss per case is bounded at 50% of the offer) so the declined region is observed at all.</p>
 
 <h2>8. Our test cases</h2>
-<p>100 realistic borrowers where the ladder earns ₹169,800 against ₹235,725 for perfect knowledge, so beating it takes knowing capacity better. Each group tests one deviation: cutting the request (18 cases), sizing on the last, smaller loan after a step-down (25), declining cured lateness (25), trusting high declared income (9), lending above the request (13), declining on-time running loans (8), and two genuine risks the ladder misses (a write-off and a late running loan). Every truth follows one rule: capacity ≈ 2× the largest repaid loan, lowered by lateness, capped at 50% of income. That anchor is the one Home Credit supports: among 103,607 step-down borrowers the largest repaid loan predicts default better than the last loan (AUC 0.558 vs 0.544), and loans between 2× the last and 2× the largest default no more often (0.89% vs 0.82%). No date falls after 1 December 2026, and every running loan is still within its tenure. Selected greedily from 2,220 candidates: 15 of 17 imitation policies score 0, the ladder with obvious decline rules scores 15, and "2× largest" (the truth rule itself) scores 27. Of 63 held-out policies, 61 score 0 and all score under 20. Our own policy earns ₹72,975 there with no over-lending but scores 0, being more cautious than the ladder. Tenure is not scored by the checker, so no case tests it.</p>
+<p>100 realistic borrowers where the ladder earns ₹169,800 against ₹235,725 for perfect knowledge, so beating it takes knowing capacity better. Each group tests one deviation: cutting the request (18 cases), sizing on the last, smaller loan after a step-down (25), declining cured lateness (25), trusting high declared income (9), lending above the request (13), declining on-time running loans (8), and two genuine risks the ladder misses (a write-off and a late running loan). Every truth follows one rule: capacity ≈ 2× the largest repaid loan, lowered by lateness, capped at 50% of income. That anchor is the one Home Credit supports: among 103,607 step-down borrowers the largest repaid loan predicts default better than the last loan (AUC 0.558 vs 0.544), and loans between 2× the last and 2× the largest default no more often (0.89% vs 0.82%). No date falls after 1 December 2026, and every running loan is still within its tenure. Selected greedily from 2,220 candidates: 15 of 17 imitation policies score 0, the ladder with obvious decline rules scores 15, and "2× largest" (the truth rule itself) scores 27. Of 63 held-out policies, 61 score 0 and all score under 20. Our own policy earns ₹72,975 there with no over-lending but scores 0. That is not a rules problem (all cases pass the checker) but a deliberate contrast: each case has one exact capacity, so a safety haircut only costs. Real borrowers scatter around 2× (the organisers’ clean cases sit at 2.1–2.5×, a late payer at 1.3×), and under a 10-to-1 payoff offers must fit the low end of that scatter; in our worlds, which include it, removing the haircut drops the score from 80.4 to 61.4. We did not loosen the policy to pass our own suite. Tenure is not scored by the checker, so no case tests it.</p>
 
 <h2>9. Stress test: how much score is left</h2>
 <p>The benchmark worlds share the policy's structure, so they partly grade it against its own assumptions. Two checks guard against that. <b>Alien worlds:</b> the same borrowers with truth re-drawn by six rules used nowhere else (capacity from the last loan, from income only, from months on the app, a generous world, a strict-lateness world, borrowers who accept only near-full offers). The policy beats declining everyone in five of six and scores 67.0 on average (decline-all 66.5). <b>Ceiling:</b> a policy that knows each world's exact rules sets the best reachable score. We are within 1 point of it in four of nine worlds and within 2 in five (base 85.1 vs 85.4). The gaps are where one policy cannot fit every world: organiser-like 81.1 vs 86.2 (a tighter capacity spread rewards bolder offers) and harsh 87.3 vs 95.9 (lending at all costs points). A haircut search over 72 settings across three organiser spreads and 14 peer-style worlds put the submitted settings within noise of the best (78.3 vs 78.7), so we kept them rather than bet on one guess.</p>
@@ -182,13 +228,14 @@ code { font-size: 8.4pt; background: var(--bg-soft); padding: 0 1mm; }
 <ul>
 <li><b>The organiser-like world rests on five sample cases.</b> We weighted it at 36/60 because of the points, but its parameters are a fit by eye.</li>
 <li><b>The loss cap holds in five of nine worlds,</b> not all: harsh 19.1%, noisy 7.9%, big requests 6.4%, inflated incomes 4.7% (section 5).</li>
-<li><b>58% of creditworthy borrowers churn</b> under our policy, against 9% under the ladder.</li>
+<li><b>58% of creditworthy borrowers churn</b> under our policy, against 9% under the ladder. Two answers for a pilot: set the haircut dial from real margins (section 5), and an optional Account Aggregator check, a one-time consented share of bank statements, which can only raise an offer. Whether verified cash flow narrows capacity uncertainty enough to lend more is a hypothesis to test, not a result.</li>
+<li><b>Home Credit is another market,</b> with larger loans and no app or UPI data; its findings shaped rules, not numbers.</li>
 <li><b>Three quantities have no public data:</b> how much limits grow between loans, how far below their request borrowers accept, and what other teams' cases contain. Each is swept across a range in the generator.</li>
 <li><b>Hard rules never change a simulated outcome</b> (those borrowers' safe offers already fall below what they accept). They stay for their real-world basis.</li>
 <li><b>The risk model did not earn its place,</b> and its training data carried two leaks we could only partly remove (section 4). The gender gap within risk deciles is −2.2 points: explained by lateness, but not zero.</li>
 <li><b>Mistakes we caught and fixed:</b> an early version broke the 4% loss cap (5.9–6.2%); <code>run.py</code> crashed on malformed cases and on a missing output folder; a decline reason told borrowers something no longer true; scripts depended on paths outside the repository; zero declared income skipped the income check; safe odd requests were rounded below the amount asked; our first test suite anchored capacity on the last loan, against our own Home Credit evidence, and dated some loans in 2027; running-loan lateness in Home Credit leaked post-decision information; and six reason endings did not name a concrete next step.</li>
 </ul>
-<p style="color:var(--muted); font-size:8.4pt; margin-top:4mm">Reproduce: <code>python tools/test_policy.py</code>, <code>python tools/benchmark.py</code>, <code>python tools/fairness_audit.py</code>, <code>python tools/selection_bias.py</code>, <code>python tools/adversarial.py</code>, <code>python tools/stress.py</code>, <code>python tools/fuzz_run.py</code>, <code>python tools/audit_outputs.py</code>. Sources: RBI Digital Lending Directions 2025 (para 7), RBI Microfinance Directions 2022 (para 5) and FAQ, RBI NBFC Responsible Business Conduct Directions 2025, FACE/CRIF digital lending report Q1 FY27, Niculescu-Mizil &amp; Caruana (calibration), Kozodoi et al. 2024 (reject inference), Hurlin, Pérignon &amp; Saurin (conditional statistical parity), Manopanjasiri et al. (bandits in credit).</p>
+<p style="color:var(--muted); font-size:8.4pt; margin-top:4mm">All data is public (Home Credit and Lending Club, anonymised, via Kaggle) or synthetic. Reproduce: <code>python tools/test_policy.py</code>, <code>python tools/benchmark.py</code>, <code>python tools/fairness_audit.py</code>, <code>python tools/selection_bias.py</code>, <code>python tools/adversarial.py</code>, <code>python tools/stress.py</code>, <code>python tools/fuzz_run.py</code>, <code>python tools/audit_outputs.py</code>. Sources: RBI Digital Lending Directions 2025 (para 7), RBI Microfinance Directions 2022 (para 5) and FAQ, RBI NBFC Responsible Business Conduct Directions 2025, FACE/CRIF digital lending report Q1 FY27, Niculescu-Mizil &amp; Caruana (calibration), Kozodoi et al. 2024 (reject inference), Hurlin, Pérignon &amp; Saurin (conditional statistical parity), Manopanjasiri et al. (bandits in credit).</p>
 
 </body>
 </html>

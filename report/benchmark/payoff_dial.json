@@ -1,0 +1,56 @@
+[
+ {
+  "ratio": 0.05,
+  "breakeven_conf": 0.9523809523809523,
+  "best_haircut": 0.48,
+  "base_profit": 65687.5,
+  "base_loss": 0.016003244322435738,
+  "base_served": 0.2692706533010715,
+  "org_served": 0.283982683982684
+ },
+ {
+  "ratio": 0.1,
+  "breakeven_conf": 0.9090909090909091,
+  "best_haircut": 0.56,
+  "base_profit": 275075.0,
+  "base_loss": 0.026280478454224813,
+  "base_served": 0.3688212927756654,
+  "org_served": 0.402020202020202
+ },
+ {
+  "ratio": 0.15,
+  "breakeven_conf": 0.8695652173913043,
+  "best_haircut": 0.66,
+  "base_profit": 160837.5,
+  "base_loss": 0.058684075302471155,
+  "base_served": 0.4991358451434497,
+  "org_served": 0.5454545454545454
+ },
+ {
+  "ratio": 0.2,
+  "breakeven_conf": 0.8333333333333333,
+  "best_haircut": 0.66,
+  "base_profit": 633200.0,
+  "base_loss": 0.058684075302471155,
+  "base_served": 0.4991358451434497,
+  "org_served": 0.5454545454545454
+ },
+ {
+  "ratio": 0.3,
+  "breakeven_conf": 0.7692307692307693,
+  "best_haircut": 0.78,
+  "base_profit": 632600.0,
+  "base_loss": 0.10041528877951242,
+  "base_served": 0.6228828206014517,
+  "org_served": 0.6903318903318904
+ },
+ {
+  "ratio": 0.5,
+  "breakeven_conf": 0.6666666666666667,
+  "best_haircut": 0.88,
+  "base_profit": 2176875.0,
+  "base_loss": 0.13138477621374564,
+  "base_served": 0.6774974075354303,
+  "org_served": 0.7982683982683982
+ }
+]

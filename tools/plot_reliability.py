@@ -15,9 +15,9 @@ m = json.load(open(os.path.join(D, 'metrics.json')))
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.6), dpi=150)
 lim = 0.035
 ax[0].plot([0, lim * 100], [0, lim * 100], color='#9a9a9a', lw=1, ls='--', label='Perfect calibration')
-for key, lab, col in [('raw', 'Raw model score', '#c97b4a'),
-                      ('calibrated_train_sample', 'Isotonic, fitted on training years', '#8c8cc4'),
-                      ('calibrated_recent', 'Isotonic, fitted on most recent year (used)', '#1d6f5a')]:
+for key, lab, col in [('raw', 'Raw model score', '#55555C'),
+                      ('calibrated_train_sample', 'Isotonic, fitted on training years', '#F4B49B'),
+                      ('calibrated_recent', 'Isotonic, fitted on most recent year (used)', '#D9542B')]:
     g = bins.loc[key]
     ax[0].plot(g['p'] * 100, g['y'] * 100, marker='o', ms=4, lw=1.6, color=col, label=lab)
 ax[0].set_xlim(0, lim * 100); ax[0].set_ylim(0, lim * 100)
@@ -31,7 +31,7 @@ ax[0].text(0.98, 0.04, 'ECE %.2f pts (raw %.2f)\nBrier %.5f\nAUC %.3f' % (
 q = m['test_default_by_relative_risk_quintile']
 xs = [int(k) + 1 for k in q]
 ys = [v['actual_default'] * 100 for v in q.values()]
-ax[1].bar(xs, ys, color='#1d6f5a', width=0.6)
+ax[1].bar(xs, ys, color='#D9542B', width=0.6)
 for x, y in zip(xs, ys):
     ax[1].text(x, y + 0.02, '%.2f%%' % y, ha='center', fontsize=8)
 ax[1].axhline(m['default_rate_test'] * 100, color='#9a9a9a', ls='--', lw=1)

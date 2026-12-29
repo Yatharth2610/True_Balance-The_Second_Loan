@@ -1,7 +1,7 @@
 """Three-sentence reasons in English and Hindi, chosen by the layer that made the decision.
 
-Sentence 1 says what we decided, sentence 2 the main reason in plain words, sentence 3 one step the
-borrower controls. No threats, no promises ("can help", never "will").
+Sentence 1 says what we decided, with the monthly instalment, sentence 2 the main reason in plain words,
+sentence 3 one step the borrower controls. No threats, no promises ("can help", never "will").
 """
 
 
@@ -21,19 +21,19 @@ def inr(x):
 
 
 EN = {
-    'FULL': ('You can borrow the full Rs {x} you asked for, over {n} months. '
+    'FULL': ('You can borrow the full Rs {x} you asked for, over {n} {mon} ({per}). '
              'Your repayment record so far supports this amount. '
              'Repaying this loan on time can help you qualify for a higher amount next time.'),
-    'PARTIAL_HISTORY': ('We can offer Rs {x} over {n} months, which is less than the Rs {r} you asked for. '
+    'PARTIAL_HISTORY': ('We can offer Rs {x} over {n} {mon} ({per}), less than the Rs {r} you asked for. '
                         'Your limit grows step by step with each loan you repay. '
                         'Repaying this loan on time can help you qualify for more next time.'),
-    'PARTIAL_LATE': ('We can offer Rs {x} over {n} months, which is less than the Rs {r} you asked for. '
+    'PARTIAL_LATE': ('We can offer Rs {x} over {n} {mon} ({per}), less than the Rs {r} you asked for. '
                      'A recent repayment of yours came in {d} days late. '
                      'Paying every instalment by its due date can help you qualify for more next time.'),
-    'PARTIAL_INCOME': ('We can offer Rs {x} over {n} months, which is less than the Rs {r} you asked for. '
+    'PARTIAL_INCOME': ('We can offer Rs {x} over {n} {mon} ({per}), less than the Rs {r} you asked for. '
                        'The monthly instalment on the full amount would be high for the income you shared. '
                        'Repaying this loan on time and keeping your income details up to date can help you qualify for more next time.'),
-    'PARTIAL_ACTIVE': ('We can offer Rs {x} over {n} months, which is less than the Rs {r} you asked for. '
+    'PARTIAL_ACTIVE': ('We can offer Rs {x} over {n} {mon} ({per}), less than the Rs {r} you asked for. '
                        'This is because you already have a loan running with us. '
                        'Finishing your current loan on time can help you qualify for more next time.'),
     'DECLINE_ACTIVE_LATE': ('We cannot offer a new loan right now. '
@@ -57,19 +57,19 @@ EN = {
 }
 
 HI = {
-    'FULL': ('आप माँगी गई पूरी राशि ₹{x}, {n} महीने के लिए ले सकते हैं। '
+    'FULL': ('आप माँगी गई पूरी राशि ₹{x}, {n} महीने के लिए ले सकते हैं ({per_hi})। '
              'आपके अब तक के भुगतान रिकॉर्ड के आधार पर यह राशि दी जा सकती है। '
              'इस लोन को भी समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।'),
-    'PARTIAL_HISTORY': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं, जो आपके माँगे ₹{r} से कम है। '
+    'PARTIAL_HISTORY': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं ({per_hi}), जो आपके माँगे ₹{r} से कम है। '
                         'हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। '
                         'इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।'),
-    'PARTIAL_LATE': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं, जो आपके माँगे ₹{r} से कम है। '
+    'PARTIAL_LATE': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं ({per_hi}), जो आपके माँगे ₹{r} से कम है। '
                      'आपकी हाल की एक किस्त {d} दिन देर से भरी गई थी। '
                      'हर किस्त तय तारीख तक भरने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।'),
-    'PARTIAL_INCOME': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं, जो आपके माँगे ₹{r} से कम है। '
+    'PARTIAL_INCOME': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं ({per_hi}), जो आपके माँगे ₹{r} से कम है। '
                        'पूरी राशि की महीने की किस्त आपकी बताई गई आमदनी के हिसाब से ज़्यादा होती। '
                        'इस लोन को समय पर चुकाने और अपनी आमदनी की जानकारी सही रखने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।'),
-    'PARTIAL_ACTIVE': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं, जो आपके माँगे ₹{r} से कम है। '
+    'PARTIAL_ACTIVE': ('हम आपको {n} महीने के लिए ₹{x} दे सकते हैं ({per_hi}), जो आपके माँगे ₹{r} से कम है। '
                        'ऐसा इसलिए क्योंकि आपका एक लोन अभी चल रहा है। '
                        'चल रहे लोन को समय पर पूरा करने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।'),
     'DECLINE_ACTIVE_LATE': ('अभी हम आपको नया लोन नहीं दे सकते। '
@@ -94,5 +94,10 @@ HI = {
 
 
 def reasons(code, offer, tenure, f):
-    v = dict(x=inr(offer) if float(offer).is_integer() else '%.2f' % offer, n=tenure, r=inr(f.get('request', 0)), d=int(f.get('recent_late', 0)))
+    from policy.core import DEFAULT, instalment     # monthly instalment at the assumed 3% monthly rate
+    e = int(round(instalment(offer, max(1, int(tenure)), DEFAULT['monthly_rate']), -1)) if offer > 0 else 0
+    v = dict(x=inr(offer) if float(offer).is_integer() else '%.2f' % offer, n=tenure, r=inr(f.get('request', 0)),
+             d=int(f.get('recent_late', 0)), e=inr(e), mon='month' if int(tenure) == 1 else 'months',
+             per=('one payment of about Rs %s' if int(tenure) == 1 else 'about Rs %s a month') % inr(e),
+             per_hi=('एक बार में लगभग ₹%s' if int(tenure) == 1 else 'हर महीने लगभग ₹%s') % inr(e))
     return EN[code].format(**v), HI[code].format(**v)

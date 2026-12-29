@@ -132,5 +132,29 @@ check(decide(zero, DEFAULT)[2] == 'DECLINE_INCOME', 'declared income 0 must not 
 en, hi = reasons('FULL', 9300, 6, dict(request=9300, recent_late=20))
 check('well' not in en, 'FULL reason must not praise repayment that may have been late')
 
+# 6. tenure rule (28 Dec): never changes the amount, never longer than asked, instalment within budget
+from policy.core import instalment, band_of  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from generate import generate  # noqa: E402
+for c in generate('base', 3000, seed=28)[0]:
+    o, t, code, f = decide(c, DEFAULT)
+    if o <= 0:
+        continue
+    asked = f['req_tenure']
+    check(1 <= t <= asked, 'tenure %d outside 1..%d' % (t, asked))
+    clean = band_of(f['recent_late']) == 0 and not f['active']
+    if clean:
+        planned = instalment(f['request'], asked, DEFAULT['monthly_rate'])
+        room = DEFAULT['foir'] * f['income'] - f['active_instalment']
+        h = DEFAULT['haircut'] if f['n_closed'] >= 2 else DEFAULT['haircut_thin']
+        e = instalment(o, t, DEFAULT['monthly_rate'])
+        floor_e = instalment(o, max(1, int(o // DEFAULT['min_instalment'])), DEFAULT['monthly_rate'])
+        check(e <= max(planned, floor_e) + 1 and e <= max(h * room, floor_e) + 1,
+              '%s instalment %.0f above budget (planned %.0f, room %.0f)' % (c['case_id'], e, planned, h * room))
+    else:
+        check(t == min(asked, max(1, int(o // DEFAULT['min_instalment']))), '%s: non-clean file must keep the tenure asked' % c['case_id'])
+en, hi = reasons('PARTIAL_HISTORY', 1500, 1, dict(request=10000, recent_late=0))
+check('1 month (one payment' in en and 'एक बार में' in hi, 'one-month wording: ' + en)
+
 print('FAILED:\n  ' + '\n  '.join(fails) if fails else 'all policy and reason tests passed')
 sys.exit(1 if fails else 0)

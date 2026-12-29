@@ -12,9 +12,9 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## 1. Full amount approved
 
-**English:** You can borrow the full Rs 12,000 you asked for, over 3 months. Your repayment record so far supports this amount. Repaying this loan on time can help you qualify for a higher amount next time.
+**English:** You can borrow the full Rs 12,000 you asked for, over 3 months (about Rs 4,240 a month). Your repayment record so far supports this amount. Repaying this loan on time can help you qualify for a higher amount next time.
 
-**हिंदी:** आप माँगी गई पूरी राशि ₹12,000, 3 महीने के लिए ले सकते हैं। आपके अब तक के भुगतान रिकॉर्ड के आधार पर यह राशि दी जा सकती है। इस लोन को भी समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
+**हिंदी:** आप माँगी गई पूरी राशि ₹12,000, 3 महीने के लिए ले सकते हैं (हर महीने लगभग ₹4,240)। आपके अब तक के भुगतान रिकॉर्ड के आधार पर यह राशि दी जा सकती है। इस लोन को भी समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
 
 | Reader | Decided? | Why? | Next step? | Words that confused |
 | --- | --- | --- | --- | --- |
@@ -24,9 +24,9 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## 2. Smaller offer: short history
 
-**English:** We can offer Rs 6,000 over 6 months, which is less than the Rs 15,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.
+**English:** We can offer Rs 6,000 over 6 months (about Rs 1,110 a month), less than the Rs 15,000 you asked for. Your limit grows step by step with each loan you repay. Repaying this loan on time can help you qualify for more next time.
 
-**हिंदी:** हम आपको 6 महीने के लिए ₹6,000 दे सकते हैं, जो आपके माँगे ₹15,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
+**हिंदी:** हम आपको 6 महीने के लिए ₹6,000 दे सकते हैं (हर महीने लगभग ₹1,110), जो आपके माँगे ₹15,000 से कम है। हर चुकाए गए लोन के साथ आपकी सीमा धीरे-धीरे बढ़ती है। इस लोन को समय पर चुकाने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
 
 | Reader | Decided? | Why? | Next step? | Words that confused |
 | --- | --- | --- | --- | --- |
@@ -36,9 +36,9 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## 3. Smaller offer: recent late payment
 
-**English:** We can offer Rs 4,500 over 4 months, which is less than the Rs 10,000 you asked for. A recent repayment of yours came in 12 days late. Paying every instalment by its due date can help you qualify for more next time.
+**English:** We can offer Rs 4,500 over 4 months (about Rs 1,210 a month), less than the Rs 10,000 you asked for. A recent repayment of yours came in 12 days late. Paying every instalment by its due date can help you qualify for more next time.
 
-**हिंदी:** हम आपको 4 महीने के लिए ₹4,500 दे सकते हैं, जो आपके माँगे ₹10,000 से कम है। आपकी हाल की एक किस्त 12 दिन देर से भरी गई थी। हर किस्त तय तारीख तक भरने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
+**हिंदी:** हम आपको 4 महीने के लिए ₹4,500 दे सकते हैं (हर महीने लगभग ₹1,210), जो आपके माँगे ₹10,000 से कम है। आपकी हाल की एक किस्त 12 दिन देर से भरी गई थी। हर किस्त तय तारीख तक भरने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
 
 | Reader | Decided? | Why? | Next step? | Words that confused |
 | --- | --- | --- | --- | --- |
@@ -48,9 +48,9 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## 4. Smaller offer: income
 
-**English:** We can offer Rs 8,000 over 6 months, which is less than the Rs 20,000 you asked for. The monthly instalment on the full amount would be high for the income you shared. Repaying this loan on time and keeping your income details up to date can help you qualify for more next time.
+**English:** We can offer Rs 8,000 over 6 months (about Rs 1,480 a month), less than the Rs 20,000 you asked for. The monthly instalment on the full amount would be high for the income you shared. Repaying this loan on time and keeping your income details up to date can help you qualify for more next time.
 
-**हिंदी:** हम आपको 6 महीने के लिए ₹8,000 दे सकते हैं, जो आपके माँगे ₹20,000 से कम है। पूरी राशि की महीने की किस्त आपकी बताई गई आमदनी के हिसाब से ज़्यादा होती। इस लोन को समय पर चुकाने और अपनी आमदनी की जानकारी सही रखने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
+**हिंदी:** हम आपको 6 महीने के लिए ₹8,000 दे सकते हैं (हर महीने लगभग ₹1,480), जो आपके माँगे ₹20,000 से कम है। पूरी राशि की महीने की किस्त आपकी बताई गई आमदनी के हिसाब से ज़्यादा होती। इस लोन को समय पर चुकाने और अपनी आमदनी की जानकारी सही रखने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
 
 | Reader | Decided? | Why? | Next step? | Words that confused |
 | --- | --- | --- | --- | --- |
@@ -60,9 +60,9 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## 5. Smaller offer: a loan is still running
 
-**English:** We can offer Rs 3,500 over 6 months, which is less than the Rs 20,000 you asked for. This is because you already have a loan running with us. Finishing your current loan on time can help you qualify for more next time.
+**English:** We can offer Rs 3,500 over 6 months (about Rs 650 a month), less than the Rs 20,000 you asked for. This is because you already have a loan running with us. Finishing your current loan on time can help you qualify for more next time.
 
-**हिंदी:** हम आपको 6 महीने के लिए ₹3,500 दे सकते हैं, जो आपके माँगे ₹20,000 से कम है। ऐसा इसलिए क्योंकि आपका एक लोन अभी चल रहा है। चल रहे लोन को समय पर पूरा करने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
+**हिंदी:** हम आपको 6 महीने के लिए ₹3,500 दे सकते हैं (हर महीने लगभग ₹650), जो आपके माँगे ₹20,000 से कम है। ऐसा इसलिए क्योंकि आपका एक लोन अभी चल रहा है। चल रहे लोन को समय पर पूरा करने से अगली बार ज़्यादा राशि मिलने में मदद मिल सकती है।
 
 | Reader | Decided? | Why? | Next step? | Words that confused |
 | --- | --- | --- | --- | --- |

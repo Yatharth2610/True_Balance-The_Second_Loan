@@ -81,6 +81,39 @@ def features(b):
     )
 
 
+def instalment(amount, months, r):
+    """Monthly instalment of an equal-instalment loan at monthly rate r."""
+    return amount / annuity_factor(r, months)
+
+
+def choose_tenure(offer, f, h, P, clean=True):
+    """Clean files (no recent lateness, no running loan): the shortest tenure whose instalment stays within
+    (a) what the borrower planned to pay for the full request over the tenure they asked for, and (b) the
+    same safety margin h of the RBI 50% room that the amount uses. A smaller offer is then repaid faster at
+    the same monthly budget: less interest, and an earlier return for the next loan. Files with lateness or
+    a running loan keep the tenure they asked for, so their instalments stay as low as they chose.
+    Never longer than the tenure asked for. Tenure does not change the amount.
+    """
+    r, asked = P['monthly_rate'], f['req_tenure']
+    if not clean:
+        return max(1, min(asked, int(offer // P['min_instalment'])))
+    budget = instalment(f['request'], asked, r)
+    if P['income_weight'] > 0:
+        room = P['foir'] * f['income'] - f['active_instalment']
+        if room > 0:
+            budget = min(budget, h * room)
+    n = asked
+    for m in range(1, asked + 1):
+        if instalment(offer, m, r) <= budget + 1e-9:
+            n = m
+            break
+    # avoid instalments below Rs 500 on small offers, where the 50% room allows it
+    floor_n = max(1, int(offer // P['min_instalment']))
+    if n > floor_n and (P['income_weight'] <= 0 or instalment(offer, floor_n, r) <= h * max(0.0, P['foir'] * f['income'] - f['active_instalment']) + 1e-9):
+        n = floor_n
+    return max(1, n)
+
+
 def decide(b, P=DEFAULT, ml_mult=None):
     """Return (offer_amount, tenure_months, reason_code, details)."""
     try:
@@ -134,8 +167,7 @@ def decide(b, P=DEFAULT, ml_mult=None):
     if offer < min(P['min_offer'], req):
         code = 'DECLINE_ACTIVE' if f['active'] else 'DECLINE_INCOME' if binding == 'INCOME' else 'DECLINE_LIMIT'
         return 0, ten, code, f
-    # tenure is not scored; keep the request's tenure but avoid instalments below Rs 500 on small offers
-    ten = max(1, min(ten, int(offer // P['min_instalment'])))
+    ten = choose_tenure(offer, f, h, P, clean=(band == 0 and not f['active']))
     if offer >= req:
         return offer, ten, 'FULL', f
     if f['active']:

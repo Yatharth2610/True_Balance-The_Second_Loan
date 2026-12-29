@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Borrower app: unlock more with bank data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#C2461F}a:hover{color:#9E3812}
+button{font-family:inherit}
+input[type=checkbox]{accent-color:#C2461F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4F1; font-family: 'Inter', 'Noto Sans Devanagari', Arial, sans-serif; color: #2E2E33; display: flex; flex-direction: column; overflow: hidden">
+<div style="background: #FFFFFF; padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E8E2DD">
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600"><span>9:41</span><span>4G ▪ 82%</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 12px; align-items: center">
+<a href="Main.dc.html" aria-label="Back to offer" style="width: 36px; height: 36px; border-radius: 50%; background: #F1EEEB; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E2E33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></a>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #6E6E76">{{t.eyebrow}}</span><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 700">{{t.title}}</span></div>
+</div>
+<div style="display: flex; background: #F1EEEB; border-radius: 999px; padding: 3px">
+<button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="border: none; border-radius: 999px; padding: 6px 11px; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+<button onClick="{{ setHi }}" aria-pressed="{{ isHi }}" style="border: none; border-radius: 999px; padding: 6px 11px; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ hiBg }}; color: {{ hiFg }}">हिंदी</button>
+</div>
+</div>
+</div>
+<div style="padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 9px; flex-grow: 1">
+<div style="background: #2E2E33; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4B49B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3 L19 6 L19 12 C19 16 16 19 12 21 C8 19 5 16 5 12 L5 6 Z"/><path d="M9 12 L11 14 L15 10"/></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700; color: #FFFFFF">{{t.keep}}</span><span style="font-size: 12px; line-height: 1.4; color: #E8E2DD">{{t.keep2}}</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #9E3812">{{t.how}}</span>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C2461F; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span style="font-size: 13px; line-height: 1.4">{{t.s1}}</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C2461F; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span style="font-size: 13px; line-height: 1.4">{{t.s2}}</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C2461F; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span style="font-size: 13px; line-height: 1.4">{{t.s3}}</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #2E2E33">{{t.see}}</span><span style="font-size: 12px; line-height: 1.4; color: #4A4A50">{{t.see2}}</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #2E2E33">{{t.nosee}}</span><span style="font-size: 12px; line-height: 1.4; color: #4A4A50">{{t.nosee2}}</span></div>
+</div>
+<div style="background: #FDEDE5; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #9E3812">{{t.consent}}</span>
+<div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 4px 10px; font-size: 12px; line-height: 1.35"><span style="color: #4A4A50">{{t.k1}}</span><span style="font-weight: 600">{{t.v1}}</span><span style="color: #4A4A50">{{t.k2}}</span><span style="font-weight: 600">{{t.v2}}</span><span style="color: #4A4A50">{{t.k3}}</span><span style="font-weight: 600">{{t.v3}}</span><span style="color: #4A4A50">{{t.k4}}</span><span style="font-weight: 600">{{t.v4}}</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2461F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 18 L10 12 L13 15 L20 8"/><path d="M15 8 L20 8 L20 13"/></svg>
+<span style="font-size: 12px; line-height: 1.4; color: #4A4A50"><b style="color: #2E2E33">{{t.why}}</b> {{t.why2}}</span>
+</div>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #2E2E33; color: #FFFFFF; border-radius: 14px; padding: 13px; text-align: center; font-size: 14px; font-weight: 600">{{t.done}}</div>
+</sc-if>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ send }}" style="border: none; background: #C2461F; color: #FFFFFF; border-radius: 999px; padding: 13px; min-height: 48px; font-size: 15px; font-weight: 700; cursor: pointer">{{t.cta}}</button>
+</sc-if>
+<a href="Main.dc.html" style="display: block; text-align: center; font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px">{{t.skip}}</a>
+<span style="font-size: 11px; color: #6E6E76; text-align: center">{{t.fine}}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: 'en', sent: false }; }
+  renderVals() {
+    const en = this.state.lang === 'en';
+    const t = en ? {
+      eyebrow: 'Optional', title: 'Want a higher amount?',
+      keep: 'Your ₹6,000 offer stays', keep2: 'Checking your bank data can only add to it, never lower it.',
+      how: 'HOW IT WORKS', s1: 'Pick your bank in an RBI-regulated Account Aggregator.', s2: 'Approve a one-time share of 6 months of statements, for this loan only.', s3: 'We recheck your limit in minutes and show you the result.',
+      see: 'What we use', see2: 'Salary and income credits, and regular payments.', nosee: 'What we never see', nosee2: 'Passwords, PINs, or other accounts you do not pick.',
+      consent: 'YOUR CONSENT', k1: 'Purpose', v1: 'Recheck this loan offer', k2: 'Data', v2: '6 months, one bank', k3: 'Valid', v3: 'One time only', k4: 'Stop', v4: 'Revoke any time in the AA app',
+      why: 'Why it can help.', why2: 'Your limit is set mainly by your repayment record. Verified income lets us check the 50% income rule with real numbers.', cta: 'Continue with Account Aggregator', skip: 'Not now, keep ₹6,000', done: 'Request sent. We will show your rechecked limit shortly.',
+      fine: 'Optional. Skipping it never changes your offer.'
+    } : {
+      eyebrow: 'वैकल्पिक', title: 'ज़्यादा राशि चाहिए?',
+      keep: 'आपका ₹6,000 का ऑफ़र बना रहेगा', keep2: 'बैंक डेटा जाँचने से यह सिर्फ़ बढ़ सकता है, कभी घटेगा नहीं।',
+      how: 'यह कैसे काम करता है', s1: 'RBI से नियंत्रित अकाउंट एग्रीगेटर में अपना बैंक चुनें।', s2: 'सिर्फ़ इस लोन के लिए 6 महीने के स्टेटमेंट एक बार शेयर करने की अनुमति दें।', s3: 'हम कुछ ही मिनटों में आपकी सीमा दोबारा जाँचकर नतीजा दिखाएँगे।',
+      see: 'हम क्या देखते हैं', see2: 'वेतन और आय की जमा राशि, और नियमित भुगतान।', nosee: 'हम कभी नहीं देखते', nosee2: 'पासवर्ड, PIN, या आपके न चुने गए दूसरे खाते।',
+      consent: 'आपकी सहमति', k1: 'मकसद', v1: 'इस लोन ऑफ़र की दोबारा जाँच', k2: 'डेटा', v2: '6 महीने, एक बैंक', k3: 'मान्य', v3: 'सिर्फ़ एक बार', k4: 'रोकना', v4: 'AA ऐप में कभी भी वापस लें',
+      why: 'इससे मदद क्यों मिल सकती है।', why2: 'आपकी सीमा मुख्य रूप से आपके भुगतान रिकॉर्ड से तय होती है। सत्यापित आय से हम 50% आय नियम असली आँकड़ों से जाँच पाते हैं।', cta: 'अकाउंट एग्रीगेटर से आगे बढ़ें', skip: 'अभी नहीं, ₹6,000 ही रखें', done: 'अनुरोध भेज दिया। जाँची गई सीमा जल्द दिखाएँगे।',
+      fine: 'वैकल्पिक। छोड़ने से आपका ऑफ़र नहीं बदलता।'
+    };
+    return {
+      t, sent: this.state.sent, notSent: !this.state.sent, send: () => this.setState({ sent: true }),
+      isEn: en ? 'true' : 'false', isHi: en ? 'false' : 'true',
+      enBg: en ? '#2E2E33' : 'transparent', enFg: en ? '#FFFFFF' : '#2E2E33',
+      hiBg: en ? 'transparent' : '#2E2E33', hiFg: en ? '#2E2E33' : '#FFFFFF',
+      setEn: () => this.setState({ lang: 'en' }), setHi: () => this.setState({ lang: 'hi' })
+    };
+  }
+}
+</script>
+</body>
+</html>

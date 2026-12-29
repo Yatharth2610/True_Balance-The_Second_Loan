@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Borrower app: not right now, with a path back</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+body{margin:0}
+a{color:#C2461F}a:hover{color:#9E3812}
+button{font-family:inherit}
+input[type=checkbox]{accent-color:#C2461F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4F1; font-family: 'Inter', 'Noto Sans Devanagari', Arial, sans-serif; color: #2E2E33; display: flex; flex-direction: column; overflow: hidden">
+<div style="background: #FFFFFF; padding: 10px 18px 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #E8E2DD">
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600"><span>9:41</span><span>4G ▪ 82%</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 10px; align-items: center">
+<div style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0"><img src="/_blob/8bb90429ca6c17bb8f4f2bcba5b7fd27" alt="True Balance" style="width: 47px; height: 47px; margin-left: -6px; margin-top: -6px; display: block"></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #6E6E76">{{t.eyebrow}}</span><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 700">{{t.title}}</span></div>
+</div>
+<div style="display: flex; background: #F1EEEB; border-radius: 999px; padding: 3px">
+<button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="border: none; border-radius: 999px; padding: 6px 11px; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ enBg }}; color: {{ enFg }}">EN</button>
+<button onClick="{{ setHi }}" aria-pressed="{{ isHi }}" style="border: none; border-radius: 999px; padding: 6px 11px; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer; background: {{ hiBg }}; color: {{ hiFg }}">हिंदी</button>
+</div>
+</div>
+</div>
+<div style="padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 9px; flex-grow: 1">
+<span style="font-size: 13px; color: #4A4A50">{{t.asked}}</span>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-top: 4px solid #3D3D44; border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+<div style="width: 40px; height: 40px; border-radius: 50%; background: #F1EEEB; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E2E33" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6 L9 18"/><path d="M15 6 L15 18"/></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #3D3D44">{{t.badge}}</span><span style="font-size: 14px; line-height: 1.4; font-weight: 600">{{s1}}</span><span style="font-size: 13px; line-height: 1.4; color: #4A4A50">{{s2}}</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #9E3812">{{t.loan}}</span><span style="font-size: 12px; color: #6E6E76">{{t.size}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<div style="height: 10px; border-radius: 5px; background: #2E2E33"></div>
+<div style="height: 10px; border-radius: 5px; background: #EC6540"></div>
+<div style="height: 10px; border-radius: 5px; background: #2E2E33"></div>
+<div style="height: 10px; border-radius: 5px; background: #E8E2DD"></div>
+<div style="height: 10px; border-radius: 5px; background: #E8E2DD"></div>
+<div style="height: 10px; border-radius: 5px; background: #E8E2DD"></div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: #4A4A50"><span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2E2E33"></span>{{t.k1}}</span><span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EC6540"></span>{{t.k2}}</span><span style="display: flex; gap: 5px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E8E2DD"></span>{{t.k3}}</span></div>
+<div style="background: #F7F4F1; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #4A4A50">{{t.next}}</span><span style="font-size: 15px; font-weight: 700">₹1,661 · 5 Jan</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #9E3812">{{t.path}}</span>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C2461F; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span style="font-size: 13px; line-height: 1.4">{{t.p1}}</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #EC6540; color: #2E2E33; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span style="font-size: 13px; line-height: 1.4">{{t.p2}}</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FDEDE5; color: #9E3812; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span style="font-size: 13px; line-height: 1.4">{{s3}}</span></div>
+</div>
+<div style="background: #FDEDE5; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; cursor: pointer">
+<input type="checkbox" checked="{{ remind }}" onChange="{{ toggleRemind }}" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0">
+<span>{{t.remind}}</span>
+</label>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ channels }}" as="ch" hint-placeholder-count="2">
+<button onClick="{{ ch.pick }}" aria-pressed="{{ ch.pressed }}" style="border: 2px solid {{ ch.border }}; background: {{ ch.bg }}; color: {{ ch.fg }}; border-radius: 999px; padding: 5px 14px; min-height: 32px; font-size: 13px; font-weight: 600; cursor: pointer">{{ ch.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E8E2DD; border-radius: 14px; padding: 10px 14px; display: flex; gap: 12px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2461F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"/><path d="M12 11 L12 16"/><path d="M12 8 L12 8.5"/></svg>
+<span style="font-size: 12px; line-height: 1.4; color: #4A4A50">{{t.info}} <a href="#" style="font-weight: 600">{{t.help}}</a></span>
+</div>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #2E2E33; color: #FFFFFF; border-radius: 14px; padding: 13px; text-align: center; font-size: 14px; font-weight: 600">{{t.done}}</div>
+</sc-if>
+<sc-if value="{{ notSaved }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ save }}" style="border: none; background: #C2461F; color: #FFFFFF; border-radius: 999px; padding: 13px; min-height: 48px; font-size: 16px; font-weight: 700; cursor: pointer">{{t.cta}}</button>
+</sc-if>
+<span style="font-size: 11px; color: #6E6E76; text-align: center">{{t.fine}}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: 'en', remind: true, channel: 'SMS', saved: false }; }
+  renderVals() {
+    const en = this.state.lang === 'en';
+    const s = en
+      ? ['We cannot offer a new loan right now.', 'A payment on your current loan came in late.', 'Clearing your current loan on time and then applying again can help you qualify for a new loan.']
+      : ['अभी हम आपको नया लोन नहीं दे सकते।', 'आपके चल रहे लोन की एक किस्त देर से भरी गई है।', 'चल रहा लोन समय पर पूरा करके दोबारा आवेदन करने से नया लोन मिलने में मदद मिल सकती है।'];
+    const t = en ? {
+      eyebrow: 'Your next loan', title: 'Not right now', asked: 'You asked: ₹18,000 · 6 months', badge: 'NO NEW LOAN TODAY',
+      loan: 'YOUR CURRENT LOAN', size: '₹9,000 · 6 instalments', k1: 'Paid on time', k2: 'Paid 9 days late', k3: 'Still to pay', next: 'Next instalment',
+      path: 'YOUR PATH BACK', p1: 'Pay the 3 remaining instalments by their due dates.', p2: 'Your current loan closes in March 2027.',
+      remind: 'Remind me 2 days before each due date', cta: 'Save my reminders', done: 'Saved. We will remind you before each due date.',
+      info: 'Every instalment you pay by its date is part of the record we look at when you apply again.', help: 'Questions? Chat with us', fine: 'This decision adds no fees or charges.'
+    } : {
+      eyebrow: 'आपका अगला लोन', title: 'अभी नहीं', asked: 'आपने माँगे: ₹18,000 · 6 महीने', badge: 'आज नया लोन नहीं',
+      loan: 'आपका चल रहा लोन', size: '₹9,000 · 6 किस्तें', k1: 'समय पर भरी', k2: '9 दिन देर से भरी', k3: 'अभी भरनी है', next: 'अगली किस्त',
+      path: 'दोबारा लोन पाने का रास्ता', p1: 'बाकी 3 किस्तें उनकी तय तारीख तक भरें।', p2: 'आपका चल रहा लोन मार्च 2027 में पूरा होगा।',
+      remind: 'हर तय तारीख से 2 दिन पहले याद दिलाएँ', cta: 'रिमाइंडर सेव करें', done: 'सेव हो गया। हर तय तारीख से पहले याद दिलाएँगे।',
+      info: 'तय तारीख तक भरी गई हर किस्त उस रिकॉर्ड का हिस्सा है जिसे हम दोबारा आवेदन पर देखते हैं।', help: 'सवाल? हमसे चैट करें', fine: 'इस फ़ैसले से कोई फ़ीस या शुल्क नहीं जुड़ता।'
+    };
+    const channels = ['SMS', 'WhatsApp'].map((c) => {
+      const on = this.state.channel === c && this.state.remind;
+      return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#2E2E33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2E2E33', border: on ? '#2E2E33' : '#E8E2DD', pick: () => this.setState({ channel: c, remind: true }) };
+    });
+    return {
+      t, s1: s[0], s2: s[1], s3: s[2], channels, remind: !!this.state.remind,
+      toggleRemind: (ev) => this.setState({ remind: ev.target.checked }),
+      isEn: en ? 'true' : 'false', isHi: en ? 'false' : 'true',
+      enBg: en ? '#2E2E33' : 'transparent', enFg: en ? '#FFFFFF' : '#2E2E33',
+      hiBg: en ? 'transparent' : '#2E2E33', hiFg: en ? '#2E2E33' : '#FFFFFF',
+      setEn: () => this.setState({ lang: 'en' }), setHi: () => this.setState({ lang: 'hi' }),
+      saved: this.state.saved, notSaved: !this.state.saved, save: () => this.setState({ saved: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

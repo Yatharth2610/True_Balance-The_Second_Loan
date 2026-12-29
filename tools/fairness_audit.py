@@ -328,8 +328,8 @@ def main():
             ('Women vs men, Home Credit, True\nBalance loan sizes, submitted', sens['True Balance-sized loans (submitted policy)']['raw'], sens['True Balance-sized loans (submitted policy)']['risk_only'], 1)]
     fig, ax = plt.subplots(figsize=(8.5, 4.6), dpi=150)
     for i, (lab, rg, cg, sign) in enumerate(rows):
-        for j, (gg, col, name) in enumerate([(rg, '#c97b4a', 'Raw gap'),
-                                             (cg, '#1d6f5a', 'Risk-controlled gap (synthetic: true capacity; Home Credit: actual default + model risk)')]):
+        for j, (gg, col, name) in enumerate([(rg, '#55555C', 'Raw gap'),
+                                             (cg, '#D9542B', 'Risk-controlled gap (synthetic: true capacity; Home Credit: actual default + model risk)')]):
             c, lo, hi = sign * gg['coef'] * 100, sign * gg['lo'] * 100, sign * gg['hi'] * 100
             lo, hi = min(lo, hi), max(lo, hi)
             ax.errorbar(c, i + (j - 0.5) * 0.3, xerr=[[c - lo], [hi - c]], fmt='o', color=col, ms=5, capsize=3,

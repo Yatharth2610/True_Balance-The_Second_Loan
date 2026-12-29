@@ -35,17 +35,53 @@ MULTS = [0.0, 0.5, 0.8, 1.1, 1.4, 1.8, 2.2]
 
 
 # ---------------------------------------------------------------- static risk tiers
-def static_tiers(c):
+# Static risk-based pricing and sizing: tiers fixed in advance. Monthly rates are illustrative and follow the
+# usual build-up (cost of funds ~1% + operating cost ~0.5% + a risk premium that rises by tier). The kit's
+# checker pays a flat 5% margin, so price never enters the score; pricing_table() reports what each tier
+# would need to charge to cover its losses.
+TIERS = {'A': dict(mult=1.5, rate=0.020, label='2+ repaid loans, never late'),
+         'B': dict(mult=1.2, rate=0.025, label='one repaid loan, or up to 7 days late'),
+         'C': dict(mult=0.8, rate=0.035, label='8-30 days late'),
+         'D': dict(mult=0.0, rate=None, label='write-off, running loan or 31+ days late: decline')}
+COST_OF_FUNDS, OPEX = 0.010, 0.005          # per month
+
+
+def tier_of(c):
     f = features(c)
     if f['written_off'] or f['active'] or f['recent_late'] > 30:
-        return 0                                   # tier D: decline
+        return 'D', f
     if f['recent_late'] == 0 and f['n_closed'] >= 2:
-        m = 1.5                                    # tier A: proven and clean
-    elif f['recent_late'] <= 7:
-        m = 1.2                                    # tier B: clean but thin, or a few days late
-    else:
-        m = 0.8                                    # tier C: 8-30 days late
-    return round_down(min(f['request'], m * f['largest_repaid']))
+        return 'A', f
+    return ('B' if f['recent_late'] <= 7 else 'C'), f
+
+
+def static_tiers(c):
+    t, f = tier_of(c)
+    m = TIERS[t]['mult']
+    return round_down(min(f['request'], m * f['largest_repaid'])) if m > 0 else 0
+
+
+def pricing_table(cases):
+    """Per tier: share, fixed rate, loss as % of accepted principal (kit convention: a default loses 50%
+    of the offer), and the monthly rate that would break even. For an equal-instalment loan the average
+    balance is about (n+1)/(2n) of principal, so interest per rupee lent is about r(n+1)/2 and the
+    break-even rate is r* = cost of funds + opex + 2 x loss / (n+1)."""
+    rows = {}
+    for t in TIERS:
+        cs = [c for c in cases if tier_of(c)[0] == t]
+        lent = loss = ten = 0.0
+        for c in cs:
+            o, tr = static_tiers(c), c['truth']
+            if o > 0 and o >= tr['accepts_from']:
+                lent += o
+                ten += o * c['request']['tenure_months']
+                loss += 0.5 * o if o > tr['repays_up_to'] else 0.0
+        lr = loss / lent if lent else 0.0
+        n = ten / lent if lent else 0.0
+        be = COST_OF_FUNDS + OPEX + 2 * lr / (n + 1) if lent else None
+        rows[t] = dict(label=TIERS[t]['label'], share=round(len(cs) / len(cases), 3), rate=TIERS[t]['rate'],
+                       loss_rate=round(lr, 4), avg_tenure=round(n, 1), break_even_rate=round(be, 4) if be else None)
+    return rows
 
 
 # ---------------------------------------------------------------- static risk-based policy driven by the risk model
@@ -257,6 +293,17 @@ def main():
         md.append('| %s | %d | %d (ladder %d) | %d of %d | %.1f (ladder %.1f) | %d | %d |' % (
             name, i['approved'], i['overextended'], i['overextended_ladder'], i['served'], i['good'],
             i['credit_good'] / 1e5, i['credit_good_ladder'] / 1e5, i['newly_served'], i['lost_vs_ladder']))
+    pt = pricing_table(worlds['base'])
+    results['static_pricing_base'] = pt
+    md += ['', '## Static risk-based pricing (base world, held-out borrowers)', '',
+           'Fixed monthly rates per tier, set in advance. Break-even rate = cost of funds 1% + operating cost 0.5% + 2 x loss / (tenure + 1).',
+           'The kit\'s checker pays a flat 5% margin, so price does not enter the score.', '',
+           '| Tier | Who | Share | Rate charged (per month) | Loss, % of principal | Break-even rate (per month) |',
+           '| --- | --- | --- | --- | --- | --- |']
+    for t, r in pt.items():
+        md.append('| %s | %s | %.0f%% | %s | %s | %s |' % (t, r['label'], 100 * r['share'],
+                  '%.1f%%' % (100 * r['rate']) if r['rate'] else 'declined', '%.1f%%' % (100 * r['loss_rate']) if r['rate'] else '-',
+                  '%.1f%%' % (100 * r['break_even_rate']) if r['break_even_rate'] else '-'))
     md += ['', '## Churn: creditworthy borrowers who leave without a loan (base world)', '',
            '| Policy | Declined | Offered less than they accept (walk away) | Churn, share of creditworthy |', '| --- | --- | --- | --- |']
     for name in policies:
@@ -278,14 +325,14 @@ def main():
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
     x = np.arange(1, len(curve['ladder']) + 1) * 2
-    style = {'layered': ('Layered policy (submitted)', '#1d6f5a', '-'), 'thompson': ('Bandit, Thompson sampling', '#534AB7', '-'),
-             'greedy': ('Bandit, greedy', '#8c8cc4', '--')}
+    style = {'layered': ('Layered policy (submitted)', '#D9542B', '-'), 'thompson': ('Bandit, Thompson sampling', '#2E2E33', '-'),
+             'greedy': ('Bandit, greedy', '#F4B49B', '--')}
     for k, (lab, col, ls) in style.items():
         ax.plot(x, np.array(curve[k]) * 100, label=lab, color=col, ls=ls, lw=1.8)
     ax.axhline(0, color='#9a9a9a', lw=0.8)
     ax.text(59.5, -0.8, 'grey line: decline everyone = 0', ha='right', fontsize=8, color='#6a6a6a')
     ax.text(0.01, 0.03, 'Ladder averages %.1f (off scale)' % (100 * np.mean(curve['ladder'])),
-            transform=ax.transAxes, fontsize=8, color='#c97b4a')
+            transform=ax.transAxes, fontsize=8, color='#55555C')
     ax.set_xlabel('Borrowers seen while learning (thousands)')
     ax.set_ylabel('Average payoff per borrower\n(% of largest repaid loan)')
     ax.set_title('Learning from censored outcomes across randomised worlds', fontsize=11)
