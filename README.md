@@ -42,7 +42,7 @@ The 4% loss cap holds in five of nine worlds out of sample (not in the noisy, ha
 | `run.py`, `policy/` | The entry: `core.py` (decisions), `explain.py` (reasons), `risk.py` (Layer 3 model loader) |
 | `models/` | Layer 3 LightGBM model and isotonic calibration (used only if switched on) |
 | `testcases/` | 100 adversarial cases and their README |
-| `report/` | `memo.pdf`, `deck.pdf`, `summary.md`, `video_script.md`, `read_aloud_sheet.pdf`; model card, benchmark, fairness audit, selection bias, adversarial report; `src/` holds the HTML, fonts and logo the memo and read-aloud sheet are built from; `deck.pdf` is rendered from the Claude Slides deck; `design/` holds the clickable wireframe sources and screenshots |
+| `report/` | `memo.pdf`, `deck.pdf`, `summary.md`, `video_script.md`, `read_aloud_sheet.pdf`; model card, benchmark, fairness audit, selection bias, adversarial report; `src/` holds the HTML, fonts and logo the memo and read-aloud sheet are built from; `design/` holds the UI mockup sources and screenshots |
 | `tools/generate.py` | Synthetic borrower generator with 9 worlds (plus an audit world) |
 | `tools/benchmark.py`, `tools/seeds.py`, `tools/payoff_dial.py`, `tools/fairness_audit.py`, `tools/selection_bias.py`, `tools/adversarial.py` | Reproduce the benchmark, seed reruns, payoff dial, fairness audit, reject-inference study and test suite |
 | `tools/train_risk.py`, `tools/plot_reliability.py`, `tools/tune_ml.py` | Train and evaluate the risk model |

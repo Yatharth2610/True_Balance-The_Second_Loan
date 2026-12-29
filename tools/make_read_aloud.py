@@ -25,7 +25,7 @@ p{margin:0 0 1.8mm} ol{margin:0 0 2mm;padding-left:6mm}
 table{font-size:9pt;margin:1mm 0 2mm;break-inside:avoid;width:100%;border-collapse:collapse}
 th{border-bottom:1px solid #1c1f24;padding:1mm 1.5mm;text-align:left;background:#f5f6f8}
 td{border-bottom:0.6px solid #d9dce1;padding:2.6mm 1.5mm;height:7mm} strong{font-weight:600}'''
-INTRO = ('For 3 people outside finance (hostel-mates, family). About 10 minutes each.',
+INTRO = ('Usability test sheet for 3 non-finance readers. About 10 minutes per session.',
          'How to run it.', 'Ask each person to read a reason aloud, in Hindi or English as they prefer, then answer three '
          'questions without looking back at the text. Note their answers and any word they stumble on.',
          ['What did the lender decide?', 'Why?', 'What would you do next?'],
@@ -48,8 +48,8 @@ def main():
                '| 1 |  |  |  |  |', '| 2 |  |  |  |  |', '| 3 |  |  |  |  |', '']
         html.append('<h2>%d. %s</h2><p><strong>English:</strong> %s</p><p><strong>हिंदी:</strong> <span class="hi">%s</span></p>%s'
                     % (i, title, en, hi, grid))
-    md += ['## After the test', '', 'Send the marked sheets or a photo. Any reason with a ✗, or a word flagged twice, gets rewritten.']
-    html.append('<h2>After the test</h2><p>Send the marked sheets or a photo. Any reason with a ✗, or a word flagged twice, gets rewritten.</p></body></html>')
+    md += ['## After the test', '', 'Collect the completed sheets. Any reason marked ✗, or any word flagged twice, is revised.']
+    html.append('<h2>After the test</h2><p>Collect the completed sheets. Any reason marked ✗, or any word flagged twice, is revised.</p></body></html>')
     open(os.path.join(ROOT, 'report', 'read_aloud_sheet.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     open(os.path.join(ROOT, 'report', 'src', 'read_aloud_sheet.html'), 'w', encoding='utf-8').write('\n'.join(html))
     print('wrote report/read_aloud_sheet.md and report/src/read_aloud_sheet.html')

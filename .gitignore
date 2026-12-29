@@ -1,4 +1,12 @@
 data/
 !data/.gitkeep
+ps03_small/
 __pycache__/
 *.pyc
+*.egg-info/
+.venv/
+venv/
+offers.csv
+*.log
+.DS_Store
+Thumbs.db

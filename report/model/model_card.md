@@ -58,4 +58,4 @@ python tools/train_risk.py        # trains, calibrates, writes models/ and repor
 python tools/plot_reliability.py  # writes report/model/reliability.png
 python tools/tune_ml.py           # tests the multiplier on every generator world
 ```
-Training needs the uploaded Kaggle extracts (not in the repo). `run.py` needs only `models/`.
+Training needs the extracted Kaggle files in `data/kaggle_small/` (not committed to the repo). `run.py` needs only `models/`.

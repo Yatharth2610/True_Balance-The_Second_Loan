@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild report/memo.pdf and report/read_aloud_sheet.pdf from report/src/*.html (deck.pdf is exported from the Claude Slides deck) (needs Google Chrome or Chromium).
+# Rebuild report/memo.pdf and report/read_aloud_sheet.pdf from report/src/*.html (needs Google Chrome or Chromium).
 # Charts come from tools/plot_reliability.py, benchmark.py, fairness_audit.py and selection_bias.py.
 set -euo pipefail
 cd "$(dirname "$0")/../report/src"

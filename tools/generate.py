@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synthetic second-loan borrowers for PS-03, with world variants.
 
-Every number below is a research-based default (see the research doc). Variants move the
+Every parameter below is a research-based default documented in report/memo.pdf. Variants move the
 assumptions the data could not pin down, so policies are never tuned to one guess.
 
     python tools/generate.py --variant base --n 5000 --seed 1 --out data/gen/base.jsonl

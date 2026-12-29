@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shrink the Kaggle files for PS-03 so they are small enough to upload.
+"""Extract and compress the required Kaggle columns for offline PS-03 training and auditing.
 
 Keeps only the columns and aggregates our plan needs, and writes compressed
 Parquet files to ./ps03_small/ (typically 30-150 MB in total).
@@ -107,4 +107,4 @@ if p:
     df = pd.concat(parts)
     save(df, "lc_rejected_sample")
 
-print("\nDone. Upload the files in ./ps03_small/ to the chat.")
+print("\nDone. Copy the files in ./ps03_small/ to data/kaggle_small/.")

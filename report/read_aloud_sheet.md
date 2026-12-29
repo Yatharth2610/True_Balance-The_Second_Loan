@@ -1,6 +1,6 @@
 # Read-aloud test sheet
 
-For 3 people outside finance (hostel-mates, family). About 10 minutes each.
+Usability test sheet for 3 non-finance readers. About 10 minutes per session.
 
 **How to run it.** Ask each person to read a reason aloud, in Hindi or English as they prefer, then answer three questions without looking back at the text. Note their answers and any word they stumble on.
 
@@ -144,4 +144,4 @@ Mark each reason: ✓ understood all three, ~ partly, ✗ not understood. Also n
 
 ## After the test
 
-Send the marked sheets or a photo. Any reason with a ✗, or a word flagged twice, gets rewritten.
+Collect the completed sheets. Any reason marked ✗, or any word flagged twice, is revised.
